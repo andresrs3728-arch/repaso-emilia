@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Biología · Segundo periodo · Plan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Lexend:wght@400;500;600;700&family=Gochi+Hand&display=swap">
+<style>
+:root{
+  --paper:#F7F4FB;--sheet:#fff;--ink:#2A2140;--soft:#6B6283;--line:#E4DDF0;
+  --violet:#7B3FE4;--pink:#E8418A;--teal:#0F7C80;--mango:#E07A00;--lima:#4E8C1E;--rojo:#D32F4A;
+  --violet-soft:#F2EBFF;--pink-soft:#FFEDF5;--teal-soft:#E3F6F6;--mango-soft:#FFF2DE;--lima-soft:#EEF8E2;--rojo-soft:#FFEBEE;
+  --on:#fff;
+  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --body:"Lexend","Segoe UI",system-ui,sans-serif;
+  --hand:"Gochi Hand",cursive;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#16121F;--sheet:#211B2E;--ink:#F1ECFA;--soft:#B3A9C9;--line:#3A3150;
+  --violet:#A98BFF;--pink:#FF6FAE;--teal:#4FC9C9;--mango:#FFB454;--lima:#A8D96A;--rojo:#FF7585;
+  --violet-soft:#2C2342;--pink-soft:#36203A;--teal-soft:#15323A;--mango-soft:#3A2E1B;--lima-soft:#243318;--rojo-soft:#3A1E26;
+  --on:#16121F;color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#16121F;--sheet:#211B2E;--ink:#F1ECFA;--soft:#B3A9C9;--line:#3A3150;
+  --violet:#A98BFF;--pink:#FF6FAE;--teal:#4FC9C9;--mango:#FFB454;--lima:#A8D96A;--rojo:#FF7585;
+  --violet-soft:#2C2342;--pink-soft:#36203A;--teal-soft:#15323A;--mango-soft:#3A2E1B;--lima-soft:#243318;--rojo-soft:#3A1E26;
+  --on:#16121F;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55;
+  padding:26px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px));
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+h1{font-family:var(--display);font-size:clamp(2rem,7.5vw,3rem);margin:0;line-height:1.04;letter-spacing:-.02em}
+h2{font-family:var(--display);font-size:clamp(1.3rem,4.5vw,1.7rem);margin:0;line-height:1.15}
+h3{font-family:var(--display);font-size:1.08rem;margin:0}
+h4{margin:0;font-family:var(--display);font-size:.98rem}
+p{margin:0}
+a{color:var(--violet)}
+.hand{font-family:var(--hand);font-size:1.35rem;color:var(--pink);line-height:1}
+.lead{font-size:1.05rem;color:var(--soft)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.back{text-decoration:none;font-weight:600;font-size:.92rem;color:var(--soft);
+  border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--sheet)}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:20px;padding:20px;
+  display:flex;flex-direction:column;gap:14px}
+
+/* notas de los dos exámenes */
+.exams{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:430px){.exams{grid-template-columns:1fr}}
+.ex{border:1px solid var(--line);border-radius:16px;padding:15px 16px;display:flex;flex-direction:column;gap:3px;
+  background:var(--rojo-soft);border-left:5px solid var(--rojo)}
+.ex .enom{font-size:.82rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+.ex .enota{font-family:var(--display);font-size:2.3rem;line-height:1;color:var(--rojo)}
+.ex .edet{font-size:.86rem;color:var(--soft)}
+
+/* contador */
+.countdown{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;border:0;
+  border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.countdown label{font-size:.9rem;opacity:.9;font-weight:600}
+.countdown input[type=date]{font-family:var(--body);font-size:1rem;padding:10px 12px;border-radius:12px;
+  border:0;background:rgba(255,255,255,.95);color:#2A2140;width:100%;max-width:260px}
+.cd-big{font-family:var(--display);font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.1}
+.cd-sub{font-size:.95rem;opacity:.92}
+
+/* mapa de puntos */
+.mapa{display:flex;flex-direction:column;gap:11px}
+.mp{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.mp .mnom{font-size:.95rem;font-weight:600}
+.mp .mpts{font-family:var(--mono);font-size:.9rem;color:var(--rojo);font-weight:700;white-space:nowrap}
+.mp .mbar{grid-column:1/-1;height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.mp .mbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--rojo))}
+.mp .mdet{grid-column:1/-1;font-size:.84rem;color:var(--soft)}
+
+/* progreso */
+.bar{height:14px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--teal),var(--lima));transition:width .4s ease}
+.bar-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.92rem;color:var(--soft)}
+.bar-row b{color:var(--ink);font-size:1.05rem}
+
+/* calendario */
+.hide{display:none!important}
+.cal{display:flex;flex-direction:column;gap:9px}
+.dia{display:grid;grid-template-columns:72px 1fr;gap:13px;align-items:start;
+  border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.dia.hoy{border-color:var(--violet);background:var(--violet-soft)}
+.dia.dia-parcial{border:0;background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff}
+.dia.dia-parcial .d-num,.dia.dia-parcial .d-sub{color:#fff;opacity:.92}
+.d-when{display:flex;flex-direction:column;line-height:1.25}
+.d-dow{font-weight:700;font-size:.93rem;text-transform:capitalize}
+.d-num{font-size:.8rem;color:var(--soft)}
+.d-what{font-size:.96rem;line-height:1.45}
+.d-sub{font-size:.85rem;color:var(--soft);margin-top:3px}
+
+/* sesiones */
+.ses{background:var(--sheet);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.ses[open]{border-color:var(--violet)}
+.ses summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;
+  grid-template-columns:auto 1fr auto;gap:13px;align-items:center}
+.ses summary::-webkit-details-marker{display:none}
+.num{width:34px;height:34px;flex:none;border-radius:11px;background:var(--violet-soft);color:var(--violet);
+  font-family:var(--display);font-size:1.02rem;display:grid;place-items:center}
+.ses[open] .num{background:var(--violet);color:var(--on)}
+.ses.done .num{background:var(--lima);color:#fff}
+.s-tit{font-family:var(--display);font-size:1.08rem;line-height:1.2}
+.s-sub{font-size:.86rem;color:var(--soft);margin-top:2px}
+.s-val{font-family:var(--mono);font-size:.82rem;font-weight:700;color:var(--pink);white-space:nowrap}
+.s-body{padding:4px 18px 18px;display:flex;flex-direction:column;gap:15px;border-top:1px solid var(--line)}
+.block{display:flex;flex-direction:column;gap:7px}
+.block > .lbl{font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.truco{background:var(--teal-soft);border-radius:13px;padding:13px 15px}
+.truco .lbl{color:var(--teal)}
+.ojo{background:var(--mango-soft);border-radius:13px;padding:13px 15px}
+.ojo .lbl{color:var(--mango)}
+.ojo ul,.truco ul{margin:4px 0 0;padding-left:19px}
+.ojo li,.truco li{margin-bottom:5px}
+.ojo li:last-child,.truco li:last-child{margin-bottom:0}
+.tuyo{background:var(--rojo-soft);border-left:5px solid var(--rojo);border-radius:13px;padding:13px 15px}
+.tuyo .lbl{color:var(--rojo)}
+.eq{font-family:var(--mono);font-size:.97rem;background:var(--violet-soft);color:var(--ink);
+  padding:3px 7px;border-radius:7px;display:inline-block}
+.eqline{font-family:var(--mono);font-size:.93rem;background:var(--violet-soft);border-radius:11px;
+  padding:11px 13px;overflow-x:auto;white-space:pre;line-height:1.75}
+.ej{border:1px solid var(--line);border-radius:13px;padding:0;overflow:hidden}
+.ej > summary{list-style:none;cursor:pointer;padding:12px 15px;font-family:var(--mono);font-size:.93rem;
+  display:flex;justify-content:space-between;gap:12px;align-items:center}
+.ej > summary::-webkit-details-marker{display:none}
+.ej .ver{font-family:var(--body);font-size:.8rem;font-weight:600;color:var(--violet);white-space:nowrap}
+.ej[open] .ver{color:var(--soft)}
+.ej-sol{padding:0 15px 14px;border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.btn{display:inline-block;text-decoration:none;font-family:var(--body);font-weight:600;font-size:.98rem;
+  border-radius:13px;padding:13px 20px;border:0;cursor:pointer;text-align:center}
+.btn-p{background:var(--violet);color:var(--on)}
+.btn-done{background:var(--lima-soft);border:2px solid var(--lima);color:var(--lima);width:100%}
+.ses.done .btn-done{background:var(--lima);color:#fff;border-color:var(--lima)}
+.chu{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.chu div{background:var(--violet-soft);border-radius:13px;padding:13px 15px}
+.chu h4{margin:0 0 6px}
+.chu code{font-family:var(--mono);font-size:.86rem;display:block;line-height:1.85}
+.flojo{background:var(--pink-soft);border:1px solid var(--line);border-left:5px solid var(--pink);
+  border-radius:14px;padding:15px 17px;display:flex;flex-direction:column;gap:7px}
+.flojo h3{color:var(--pink)}
+.flojo .evid{font-size:.9rem;color:var(--soft)}
+.check{display:flex;flex-direction:column;gap:9px}
+.check label{display:grid;grid-template-columns:auto 1fr;gap:11px;align-items:start;
+  border:1px solid var(--line);border-radius:13px;padding:12px 14px;cursor:pointer;font-size:.95rem}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--lima)}
+.check label:has(input:checked){background:var(--lima-soft);border-color:var(--lima)}
+.cta{background:linear-gradient(135deg,var(--teal),var(--lima));color:#fff;border-radius:22px;
+  padding:24px;display:flex;flex-direction:column;gap:13px;align-items:flex-start}
+.cta h2{color:#fff}
+.cta .btn{background:#fff;color:var(--teal)}
+footer{text-align:center;color:var(--soft);font-size:.86rem;padding-top:8px}
+@media(max-width:430px){.ses summary{grid-template-columns:auto 1fr}.s-val{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <span class="hand">Para Emilia 💜</span>
+    <a class="back" href="index.html">← Todas las materias</a>
+  </div>
+
+  <h1>Biología<br>Segundo periodo</h1>
+  <p class="lead">Armado con <b>las 14 fotos de tus dos cuadernos</b>: el de español (9, 23 y 30 de noviembre) y el de inglés (18 y 25 de noviembre). Todo lo que está acá salió de tu letra, no de un libro genérico.</p>
+
+  <div class="card">
+    <h2>Qué entra</h2>
+    <p>Cuatro bloques grandes, y el examen de <i>Biology</i> es en inglés:</p>
+    <div class="chu">
+      <div><h4>1 · Sistema reproductor</h4><code>masculino y femenino<br>partes externas e internas</code></div>
+      <div><h4>2 · Gametogénesis</h4><code>meiosis · 2n = 46 → n = 23<br>espermatogénesis vs ovogénesis</code></div>
+      <div><h4>3 · Ciclo menstrual</h4><code>4 fases · 28 días<br>FSH · LH · estrógeno · progesterona</code></div>
+      <div><h4>4 · Anticonceptivos e ITS</h4><code>barrera · hormonales<br>emergencia · infecciones</code></div>
+    </div>
+  </div>
+
+  <div class="countdown">
+    <label for="fecha">¿Qué día es el examen?</label>
+    <input type="date" id="fecha">
+    <div class="cd-big" id="cdBig">Pon la fecha y te reparto las sesiones</div>
+    <div class="cd-sub" id="cdSub">Se guarda sola en este dispositivo.</div>
+  </div>
+
+  <div class="card hide" id="calCard">
+    <h2>Tu calendario</h2>
+    <p class="lead" id="calIntro"></p>
+    <div class="cal" id="cal"></div>
+  </div>
+
+  <h2>🔴 Seis cosas de tu cuaderno que hay que corregir</h2>
+  <p class="lead">Esto es lo primero, antes de estudiar nada. No son errores de manual: están escritos en tus hojas, y si los repites en el examen pierdes el punto.</p>
+
+  <div class="flojo">
+    <h3>1. «La inyección bloquea los conductos deferentes»</h3>
+    <p>Lo escribiste en <i>Preservativos para hombres</i>, el 30 de noviembre, y le pusiste «aunque su efectividad es baja». <b>Son dos errores en una sola línea.</b></p>
+    <p>Lo que bloquea los conductos deferentes es la <b>vasectomía</b>, y es una <b>cirugía</b>, no una inyección. Y su efectividad no es baja: es de las <b>más altas que existen, más del 99 %</b>. Inyección anticonceptiva masculina aprobada no hay: lo que hay son ensayos que todavía no salen al mercado.</p>
+    <p class="evid">La inyección anticonceptiva que sí existe es <b>para mujeres</b> — esa la tienes bien anotada más abajo, cada 8 o 13 semanas.</p>
+  </div>
+
+  <div class="flojo">
+    <h3>2. Las fases del ciclo no te cuadran entre un cuaderno y el otro</h3>
+    <p>En español dibujaste: menstrual 1–5, folicular 6–14, ovulación 15–19, lútea 20–28. En inglés el mismo círculo dice ovulación 15–21 y lútea 21–28. <b>No son los mismos números.</b></p>
+    <p>Y hay algo más raro: el texto dice que <i>«la fase folicular comienza el día 1»</i>, pero el círculo la pone empezando en el 6. Las dos cosas son ciertas y ahí está el truco:</p>
+    <div class="truco">
+      <span class="lbl">La respuesta buena</span>
+      <p>La <b>fase folicular empieza el día 1</b> y va hasta la ovulación. El sangrado (la fase menstrual) pasa <b>adentro</b> de ella, en los primeros 3 a 5 días. No son dos fases pegadas una detrás de otra: una está dentro de la otra.</p>
+      <p>Si en el examen te preguntan «¿cuándo empieza la fase folicular?», la respuesta es <b>el día 1</b>.</p>
+    </div>
+  </div>
+
+  <div class="flojo">
+    <h3>3. «La ovulación se da entre los días 14 a 19»</h3>
+    <p>La ovulación <b>no es una fase de cinco días: es un evento de unas 24 horas.</b> El óvulo sale, y vive entre 12 y 24 horas.</p>
+    <p>Lo que sí dura varios días es la <b>ventana fértil</b> (unos 6: los 5 antes y el día mismo), porque los espermatozoides aguantan hasta 5 días adentro. Eso es lo que tu cuaderno está llamando «fase de ovulación».</p>
+    <div class="truco">
+      <span class="lbl">El truco de los 14 días</span>
+      <p>En un ciclo de 28 días la ovulación cae cerca del día 14, pero <b>se cuenta hacia atrás desde la siguiente regla, no hacia adelante desde la anterior.</b> Lo que casi siempre mide 14 días es la fase lútea; la folicular es la que se estira o se encoge. Por eso un ciclo de 32 días no ovula el 14: ovula el 18.</p>
+    </div>
+  </div>
+
+  <div class="flojo">
+    <h3>4. «El himen permite el flujo de sangre al exterior»</h3>
+    <p>Escrito así suena a que el himen <b>sirve para</b> dejar salir la sangre, como si fuera una válvula. No es eso.</p>
+    <p>El himen es un <b>pliegue de tejido que rodea parcialmente la entrada de la vagina</b>. Queda abierto, y por eso la sangre sale — pero esa no es su función: no se le conoce ninguna. Es tejido que queda del desarrollo antes de nacer.</p>
+    <p class="evid">Ojo con esto porque se presta para mitos. Ni «se rompe» como un papel ni dice nada de nadie.</p>
+  </div>
+
+  <div class="flojo">
+    <h3>5. «La pastilla del día después… máximo 2 veces al año»</h3>
+    <p>Dos cosas, y la segunda es la grande.</p>
+    <p><b>Las 72 horas:</b> es correcto para la pastilla de <b>levonorgestrel</b>, que es la común — pero pierde eficacia cada hora que pasa, así que «hasta 72» no es «da igual cuándo». Hay otra, de <b>acetato de ulipristal</b>, que sirve hasta <b>120 horas</b>.</p>
+    <p><b>Las 2 veces al año:</b> eso es un <b>mito</b>, no hay ningún límite médico así. No se acumula daño. Lo que pasa es que es bastante menos eficaz que un método normal, y por eso no sirve como método de todos los días.</p>
+    <div class="ojo">
+      <span class="lbl">En el examen</span>
+      <p>Si la profe lo dictó así, en el examen contesta <b>lo del cuaderno</b>. Esto lo pones acá para saber la diferencia, no para discutírselo en una hoja calificada. Si quieres, se lo preguntas en clase.</p>
+    </div>
+  </div>
+
+  <div class="flojo">
+    <h3>6. Dos palabras mal escritas que cuestan puntos</h3>
+    <ul style="margin:4px 0 0;padding-left:19px">
+      <li>Escribiste <b>«hueso público»</b>. Es <b>púbico</b>, de pubis. Lo otro es lo contrario de privado.</li>
+      <li>Escribiste <b>«vas defenders»</b> en el dibujo en inglés. Es <b>vas deferens</b>.</li>
+      <li>Y en el dibujo de español, <b>«prostrata»</b> → <b>próstata</b>.</li>
+    </ul>
+    <p class="evid">En un examen de ciencias los nombres se califican. Son tres palabras: apréndetelas escritas.</p>
+  </div>
+
+  <div class="card">
+    <div class="bar-row"><span>Tu avance</span><span><b id="pNum">0</b> de 8 sesiones</span></div>
+    <div class="bar"><i id="pBar"></i></div>
+    <p class="lead" id="pMsg"></p>
+  </div>
+
+  <h2>Las 8 sesiones</h2>
+  <p class="lead">Unos 30 minutos cada una. Están en el orden en que una te sirve para entender la siguiente, no en el orden del cuaderno.</p>
+
+  <details class="ses" id="s1">
+    <summary><span class="num">1</span><span><span class="s-tit">Sistema reproductor masculino</span><span class="s-sub">Lo de afuera y lo de adentro</span></span><span class="s-val">9-nov · 18-nov</span></summary>
+    <div class="s-body">
+      <div class="block">
+        <span class="lbl">Qué va de qué lado</span>
+        <p><b>Externas:</b> escroto, pene, prepucio. <b>Internas:</b> testículos, epidídimo, conductos deferentes, vesículas seminales, próstata, glándulas bulbouretrales, conducto eyaculador, uretra.</p>
+        <p class="evid">Tu cuaderno tiene una nota buenísima: <i>«los testículos en este caso cuentan como parte interna porque su función principal es fabricar espermatozoides»</i>. Esa frase es la respuesta a la pregunta más tramposa del tema.</p>
+      </div>
+      <div class="truco">
+        <span class="lbl">El truco del recorrido</span>
+        <p>No te aprendas una lista: aprende <b>el camino</b>, en orden. El espermatozoide va así:</p>
+        <div class="eqline">testículo → epidídimo → conducto deferente → conducto eyaculador → uretra → afuera</div>
+        <p>Las tres glándulas (vesícula seminal, próstata, bulbouretrales) <b>no están en el camino: le echan líquido al camino.</b> Por eso la ecuación de tu cuaderno en inglés:</p>
+        <div class="eqline">sperm + seminal fluid = semen</div>
+      </div>
+      <div class="block">
+        <span class="lbl">Qué aporta cada glándula</span>
+        <ul style="margin:0;padding-left:19px">
+          <li><b>Vesícula seminal:</b> líquido viscoso y rico en <b>fructosa</b>, que los alimenta.</li>
+          <li><b>Próstata:</b> líquido <b>alcalino</b>, para protegerlos de la acidez.</li>
+          <li><b>Bulbouretrales:</b> lubricante que <b>limpia la uretra</b> antes de que pase el semen.</li>
+        </ul>
+      </div>
+      <div class="ojo">
+        <span class="lbl">Ojo acá</span>
+        <ul>
+          <li>El <b>escroto regula la temperatura</b>: los espermatozoides necesitan estar unos 2 °C más fríos que el resto del cuerpo. Eso siempre lo preguntan.</li>
+          <li>La <b>uretra es compartida</b> con el sistema urinario. Es el único tubo que hace dos oficios.</li>
+          <li>Próstata ≠ prostrata.</li>
+        </ul>
+      </div>
+      <details class="ej"><summary><span>¿Por qué los testículos están por fuera del cuerpo?</span><span class="ver">Ver</span></summary><div class="ej-sol"><p>Porque la producción de espermatozoides necesita una temperatura más baja que la del interior del cuerpo, y el escroto la regula acercándolos o alejándolos.</p></div></details>
+      <details class="ej"><summary><span>Nombra las tres glándulas accesorias y qué aporta cada una</span><span class="ver">Ver</span></summary><div class="ej-sol"><p>Vesícula seminal (fructosa, nutre) · próstata (líquido alcalino, protege) · bulbouretrales (lubrica y limpia la uretra).</p></div></details>
+      <button class="btn btn-done"></button>
+    </div>
+  </details>
+
+  <details class="ses" id="s2">
+    <summary><span class="num">2</span><span><span class="s-tit">Sistema reproductor femenino</span><span class="s-sub">Vulva, útero y los dos tubos</span></span><span class="s-val">9-nov · 18-nov</span></summary>
+    <div class="s-body">
+      <div class="block">
+        <span class="lbl">Qué va de qué lado</span>
+        <p><b>Externas (todo junto se llama vulva):</b> monte de Venus, labios mayores y menores, clítoris, abertura vaginal, uretra. <b>Internas:</b> vagina, cérvix, útero, endometrio, trompas de Falopio, ovarios.</p>
+      </div>
+      <div class="truco">
+        <span class="lbl">El truco de las dos direcciones</span>
+        <p>Acá hay <b>dos recorridos que van al revés</b> y en el examen los mezclan:</p>
+        <div class="eqline">el óvulo baja:  ovario → trompa de Falopio → útero
+el espermatozoide sube:  vagina → cérvix → útero → trompa</div>
+        <p>Se encuentran en la <b>trompa de Falopio</b>, y por eso ahí es donde ocurre la fecundación — no en el útero. En el útero es donde se <b>implanta</b> lo que ya se fecundó. <b>Fecundación e implantación son dos sitios distintos: esa es la pregunta.</b></p>
+      </div>
+      <div class="block">
+        <span class="lbl">Las definiciones cortas de tu cuaderno</span>
+        <ul style="margin:0;padding-left:19px">
+          <li><b>Vagina:</b> conducto que comunica el útero con el exterior.</li>
+          <li><b>Cérvix:</b> la parte baja que une el útero con la vagina.</li>
+          <li><b>Endometrio:</b> capa interna que se engrosa cada mes para recibir al embrión.</li>
+          <li><b>Útero:</b> órgano muscular donde se desarrolla el embrión.</li>
+          <li><b>Ovarios:</b> producen los óvulos <b>y</b> las hormonas estrógeno y progesterona.</li>
+          <li><b>Clítoris:</b> órgano pequeño con muchas terminaciones nerviosas, encargado del placer sexual.</li>
+        </ul>
+      </div>
+      <div class="ojo">
+        <span class="lbl">Ojo acá</span>
+        <ul>
+          <li>Los <b>ovarios hacen dos cosas</b>: óvulos y hormonas. Si solo pones una, es media respuesta.</li>
+          <li><b>Vulva es lo de afuera, vagina es el conducto.</b> No son sinónimos y es el error más común del tema.</li>
+          <li>Del himen, lo del punto 4 de arriba.</li>
+        </ul>
+      </div>
+      <details class="ej"><summary><span>¿Dónde ocurre la fecundación y dónde la implantación?</span><span class="ver">Ver</span></summary><div class="ej-sol"><p>Fecundación: en la <b>trompa de Falopio</b>. Implantación: en el <b>endometrio</b>, dentro del útero.</p></div></details>
+      <details class="ej"><summary><span>¿Cuál es la diferencia entre vulva y vagina?</span><span class="ver">Ver</span></summary><div class="ej-sol"><p>La vulva es el conjunto de órganos externos visibles (monte de Venus, labios, clítoris, abertura). La vagina es el conducto interno que comunica el útero con el exterior.</p></div></details>
+      <button class="btn btn-done"></button>
+    </div>
+  </details>
+
+  <details class="ses" id="s3">
+    <summary><span class="num">3</span><span><span class="s-tit">Gametogénesis y meiosis</span><span class="s-sub">De 46 a 23 y de vuelta a 46</span></span><span class="s-val">25-nov · in English</span></summary>
+    <div class="s-body">
+      <div class="block">
+        <span class="lbl">La ecuación de tu cuaderno</span>
+        <div class="eqline">célula diploide (2n = 46)
+      │ meiosis
+      ↓
+espermatozoide (n = 23) + óvulo (n = 23)
+      ↓
+   cigoto (2n = 46)</div>
+        <p>Esa es toda la idea: <b>la meiosis parte el número a la mitad para que al juntarse vuelva a dar 46</b>. Si no se partiera, cada generación tendría el doble.</p>
+      </div>
+      <div class="truco">
+        <span class="lbl">Diploide y haploide, sin confundirse</span>
+        <p><b>Di</b>ploide = <b>dos</b> juegos = 2n = 46. <b>Ha</b>ploide = la mitad = n = 23. «Di» es dos, como en <i>dióxido</i>.</p>
+        <p>Y la palabra: <b>gameto</b> = célula sexual. Gametogénesis = fabricar gametos.</p>
+      </div>
+      <div class="block">
+        <span class="lbl">La matriz: espermatogénesis vs ovogénesis</span>
+        <p>Esta tabla la tienes dibujada y es la que más cae. Son <b>cuatro renglones</b>:</p>
+        <div class="eqline">                  ESPERMATOGÉNESIS        OVOGÉNESIS
+dónde / cuándo    testículos,             ovarios, empieza ANTES
+                  desde la pubertad       de nacer; se pausa y
+                                          sigue en la pubertad
+                                          hasta la menopausia
+
+cuántas sale      1 diploide → 4          1 diploide → 1 óvulo
+                  espermatozoides         + cuerpos polares
+                                          (que se desintegran)
+
+cómo es           pequeño, móvil,         grande, quieto, lleno
+                  con cola                de nutrientes
+
+ritmo             continuo, 2–3 meses     cíclico, 1 óvulo al mes</div>
+      </div>
+      <div class="ojo">
+        <span class="lbl">Ojo acá</span>
+        <ul>
+          <li><b>4 contra 1.</b> Si te preguntan cuántas células útiles salen de una célula madre, la respuesta cambia según el sexo. Ese es el punto de toda la tabla.</li>
+          <li>La ovogénesis <b>empieza antes de nacer</b>. Es lo más raro del tema y por eso lo preguntan.</li>
+          <li>Los <b>cuerpos polares</b> existen y se desintegran. No son óvulos.</li>
+        </ul>
+      </div>
+      <details class="ej"><summary><span>One diploid cell goes through meiosis. How many usable gametes result — in a male, and in a female?</span><span class="ver">Ver</span></summary><div class="ej-sol"><p><b>Male:</b> 4 haploid sperm cells. <b>Female:</b> 1 large egg (plus polar bodies that disintegrate).</p></div></details>
+      <details class="ej"><summary><span>¿Por qué los gametos tienen que ser haploides?</span><span class="ver">Ver</span></summary><div class="ej-sol"><p>Porque al unirse dos gametos de 23 cromosomas el cigoto queda con 46, el número de la especie. Si fueran diploides, el número se duplicaría en cada generación.</p></div></details>
+      <button class="btn btn-done"></button>
+    </div>
+  </details>
+
+  <details class="ses" id="s4">
+    <summary><span class="num">4</span><span><span class="s-tit">El ciclo menstrual: las 4 fases</span><span class="s-sub">Y los días, bien puestos</span></span><span class="s-val">23-nov · 25-nov</span></summary>
+    <div class="s-body">
+      <div class="block">
+        <span class="lbl">Para qué sirve el ciclo</span>
+        <p>Tu cuaderno en inglés lo dice mejor que cualquier libro: <i>una serie mensual de cambios físicos que preparan el cuerpo para un posible embarazo, movida enteramente por señales químicas — las hormonas.</i> Promedio <b>28 días</b>, rango sano <b>21 a 35</b>.</p>
+      </div>
+      <div class="truco">
+        <span class="lbl">Las 4 fases, con los días corregidos</span>
+        <div class="eqline">día 1–5    MENSTRUAL   se cae el endometrio (el sangrado)
+día 1–14   FOLICULAR   crecen los folículos; el endometrio
+                       se engrosa otra vez
+día ~14    OVULACIÓN   sale el óvulo (dura ~24 horas)
+día 15–28  LÚTEA       el cuerpo lúteo hace progesterona y
+                       sostiene el endometrio por si acaso</div>
+        <p>Fíjate que <b>la menstrual está metida dentro de la folicular</b> — por eso tus dos cuadernos no cuadraban. Y la lútea mide casi siempre 14 días; la que cambia de largo es la folicular.</p>
+      </div>
+      <div class="block">
+        <span class="lbl">Qué se siente en cada una (eso también lo preguntan)</span>
+        <ul style="margin:0;padding-left:19px">
+          <li><b>Menstrual:</b> bajan estrógeno y progesterona → fatiga, cólicos, cambios de ánimo.</li>
+          <li><b>Folicular:</b> sube el estrógeno → más energía.</li>
+          <li><b>Ovulación:</b> sube el deseo sexual y <b>sube un poquito la temperatura corporal</b>.</li>
+          <li><b>Lútea:</b> síntomas premenstruales — cansancio, antojos, ánimo bajo.</li>
+        </ul>
+        <p class="evid">Esa lista está completa en tu cuaderno del 23 de noviembre. Es de las partes mejor tomadas.</p>
+      </div>
+      <div class="ojo">
+        <span class="lbl">Ojo acá</span>
+        <ul>
+          <li>El <b>día 1 es el primer día de sangrado</b>, no el último. Todo se cuenta desde ahí.</li>
+          <li>Si no hay fecundación, <b>el óvulo se degrada y caen las hormonas</b>. Esa caída es la que dispara la siguiente regla.</li>
+        </ul>
+      </div>
+      <details class="ej"><summary><span>¿Cuándo empieza la fase folicular y por qué se solapa con la menstrual?</span><span class="ver">Ver</span></summary><div class="ej-sol"><p>Empieza el <b>día 1</b>, el mismo día que el sangrado. El sangrado es la salida del endometrio viejo; al mismo tiempo, en los ovarios ya están creciendo los folículos del ciclo nuevo. Son dos cosas a la vez, en dos sitios distintos.</p></div></details>
+      <button class="btn btn-done"></button>
+    </div>
+  </details>
+
+  <details class="ses" id="s5">
+    <summary><span class="num">5</span><span><span class="s-tit">Las cuatro hormonas y la gráfica</span><span class="s-sub">FSH, LH, estrógeno, progesterona</span></span><span class="s-val">25-nov · in English</span></summary>
+    <div class="s-body">
+      <div class="block">
+        <span class="lbl">Quién hace qué</span>
+        <ul style="margin:0;padding-left:19px">
+          <li><b>FSH</b> — <i>follicle-stimulating hormone</i>, hormona folículo estimulante. <b>Hace crecer los folículos</b> en el ovario.</li>
+          <li><b>LH</b> — <i>luteinizing hormone</i>, hormona luteinizante. Su pico <b>dispara la ovulación</b>: suelta el óvulo a la trompa.</li>
+          <li><b>Estrógeno</b> — lo hacen los folículos. <b>Engrosa el endometrio.</b></li>
+          <li><b>Progesterona</b> — la hace el cuerpo lúteo. <b>Sostiene el endometrio</b> para una posible implantación.</li>
+        </ul>
+      </div>
+      <div class="truco">
+        <span class="lbl">Cómo leer tu gráfica sin perderse</span>
+        <p>En tu dibujo hay <b>cuatro curvas</b> y el orden en que suben ya cuenta la historia:</p>
+        <div class="eqline">1) FSH arranca   →  crecen los folículos
+2) estrógeno sube →  se engrosa el endometrio
+3) PICO de LH el día ~14  →  ¡ovulación!
+4) progesterona sube después →  sostiene el endometrio
+5) si no hay embarazo, todo cae  →  llega la regla</div>
+        <p><b>El pico más alto y más angosto es el de LH.</b> Si en el examen te ponen la gráfica muda y te preguntan dónde está la ovulación, señala ese pico.</p>
+      </div>
+      <div class="ojo">
+        <span class="lbl">Ojo acá</span>
+        <ul>
+          <li><b>FSH no es LH.</b> F de folículo (los hace crecer), L de liberar (suelta el óvulo). Ese par se confunde siempre.</li>
+          <li>El <b>estrógeno va antes</b> de la ovulación y la <b>progesterona después</b>. Si inviertes eso, inviertes toda la gráfica.</li>
+          <li>Apréndete <b>las dos siglas en inglés</b>: el examen de Biology no te las va a traducir.</li>
+        </ul>
+      </div>
+      <details class="ej"><summary><span>What does the LH surge on day 14 trigger?</span><span class="ver">Ver</span></summary><div class="ej-sol"><p><b>Ovulation</b> — the release of the egg from the ovary into the fallopian tube.</p></div></details>
+      <button class="btn btn-done"></button>
+    </div>
+  </details>
+
+  <details class="ses" id="s6">
+    <summary><span class="num">6</span><span><span class="s-tit">Anticonceptivos: barrera y hormonales</span><span class="s-sub">Clasificados por cómo funcionan</span></span><span class="s-val">30-nov</span></summary>
+    <div class="s-body">
+      <div class="block">
+        <span class="lbl">La frase que abre el tema</span>
+        <p>Tu cuaderno: <i>«dependiendo del tipo de anticonceptivo, este tendrá una función específica; se escoge el método dependiendo de la adaptación de este a cada cuerpo»</i>. Buena frase de apertura para una pregunta abierta.</p>
+      </div>
+      <div class="truco">
+        <span class="lbl">El truco: no son una lista, son tres grupos</span>
+        <p>En tu cuaderno están en desorden. Agrúpalos por <b>cómo</b> funcionan y no se te olvida ninguno:</p>
+        <div class="eqline">BARRERA — tapan el paso
+  condón masculino · condón femenino · diafragma (+ espermicida)
+
+HORMONALES — impiden que salga el óvulo
+  píldora · parche (se cambia 1 vez/semana) · inyección
+  (cada 8 o 13 semanas) · implante (varilla en el brazo)
+
+QUIRÚRGICOS — cierran los tubos, permanente
+  vasectomía (conductos deferentes) · ligadura de trompas</div>
+      </div>
+      <div class="block">
+        <span class="lbl">Los dos mecanismos de las hormonales</span>
+        <p>Esto lo tienes bien y vale punto: las pastillas hacen <b>dos cosas distintas</b> según cuál sea.</p>
+        <ul style="margin:0;padding-left:19px">
+          <li>Unas <b>detienen o reducen la ovulación</b>: el ovario no suelta óvulo.</li>
+          <li>Otras <b>espesan el moco del cuello uterino</b>, y los espermatozoides no entran al útero.</li>
+          <li>Y otras <b>cambian el endometrio</b> para que sea menos probable que un óvulo fecundado se adhiera.</li>
+        </ul>
+        <p class="evid">Fíjate que en tu cuaderno escribiste «engrasan el endometrio». Es <b>engrosar</b> o <b>cambiar</b>, no engrasar.</p>
+      </div>
+      <div class="ojo">
+        <span class="lbl">Ojo acá</span>
+        <ul>
+          <li><b>Lo de la inyección masculina está mal</b> — punto 1 de arriba. Es vasectomía, es cirugía, y es muy efectiva.</li>
+          <li>El <b>diafragma bloquea el cuello del útero (cérvix)</b>, no «la entrada al útero» en abstracto, y <b>siempre va con espermicida</b>.</li>
+          <li><b>Solo el condón protege también de ITS.</b> Esa es la pregunta de unir la sesión 6 con la 7, y cae segurísimo.</li>
+        </ul>
+      </div>
+      <details class="ej"><summary><span>De todos los métodos, ¿cuál es el único que previene embarazo e ITS a la vez?</span><span class="ver">Ver</span></summary><div class="ej-sol"><p>El <b>condón</b> (masculino o femenino). Los hormonales y los quirúrgicos no protegen de infecciones, porque no son barrera.</p></div></details>
+      <button class="btn btn-done"></button>
+    </div>
+  </details>
+
+  <details class="ses" id="s7">
+    <summary><span class="num">7</span><span><span class="s-tit">Emergencia e ITS</span><span class="s-sub">Lo del final del cuaderno</span></span><span class="s-val">30-nov</span></summary>
+    <div class="s-body">
+      <div class="block">
+        <span class="lbl">La pastilla del día después</span>
+        <p>Lo importante, y lo tienes subrayado: <b>actúa retrasando o impidiendo la ovulación. NO interrumpe un embarazo ya formado.</b> Si ya hubo implantación, no hace nada. Eso es lo que te van a preguntar.</p>
+        <p>Hasta <b>72 horas</b> la común (levonorgestrel), y mientras más rápido, mejor. Lo de «máximo 2 veces al año», mira el punto 5 de arriba.</p>
+      </div>
+      <div class="block">
+        <span class="lbl">ITS — infecciones de transmisión sexual</span>
+        <p>Tu definición: <i>infecciones causadas por gérmenes, bacterias o virus que pueden transmitirse de una persona a otra a través del contacto sexual físico.</i> Y cómo: <b>los gérmenes se propagan en el semen y en el fluido vaginal.</b></p>
+      </div>
+      <div class="truco">
+        <span class="lbl">El truco de las tres causas</span>
+        <p>Si te preguntan tipos de ITS, no arranques por los nombres de las enfermedades: arranca por <b>qué las causa</b>, porque de ahí sale si se curan o no.</p>
+        <div class="eqline">BACTERIAS → sífilis, gonorrea, clamidia   → se curan con antibiótico
+VIRUS     → VIH, herpes, VPH, hepatitis B → se controlan, no se curan
+PARÁSITOS → tricomoniasis                 → se tratan</div>
+        <p>Esa diferencia entre <b>curar y controlar</b> es la respuesta de media pregunta.</p>
+      </div>
+      <div class="ojo">
+        <span class="lbl">Ojo acá</span>
+        <ul>
+          <li>Se dice <b>ITS</b> (infecciones), no «ETS». Cambió porque muchas no dan síntomas: hay infección sin enfermedad.</li>
+          <li>Muchas son <b>asintomáticas</b>. Por eso existe el examen médico aunque uno se sienta bien.</li>
+        </ul>
+      </div>
+      <details class="ej"><summary><span>¿Por qué la pastilla de emergencia no sirve si ya hay un embarazo?</span><span class="ver">Ver</span></summary><div class="ej-sol"><p>Porque su mecanismo es <b>retrasar o impedir la ovulación</b>. Si el óvulo ya se fecundó y se implantó, no hay ovulación que frenar: la pastilla no interrumpe un embarazo formado.</p></div></details>
+      <button class="btn btn-done"></button>
+    </div>
+  </details>
+
+  <details class="ses" id="s8">
+    <summary><span class="num">8</span><span><span class="s-tit">El vocabulario en inglés</span><span class="s-sub">Porque el examen de Biology es en inglés</span></span><span class="s-val">18-nov · 25-nov</span></summary>
+    <div class="s-body">
+      <div class="block">
+        <span class="lbl">Las palabras que no se parecen</span>
+        <p>Muchas son casi iguales (uterus, ovaries, cervix, vagina, prostate). <b>Estudia solo las que cambian</b>, que son estas:</p>
+        <div class="chu">
+          <div><h4>Masculino</h4><code>testes → testículos<br>vas deferens → conductos deferentes<br>epididymis → epidídimo<br>sperm duct → conducto espermático<br>seminal vesicles → vesículas seminales<br>scrotum → escroto</code></div>
+          <div><h4>Femenino</h4><code>fallopian tubes / oviducts → trompas<br>egg, ova → óvulo, óvulos<br>womb → útero (matriz)<br>birth canal → canal del parto</code></div>
+          <div><h4>Células y ciclo</h4><code>gamete → gameto<br>meiosis → meiosis<br>diploid / haploid → diploide / haploide<br>zygote → cigoto<br>polar bodies → cuerpos polares<br>luteal phase → fase lútea</code></div>
+        </div>
+      </div>
+      <div class="truco">
+        <span class="lbl">Las dos ecuaciones, memorizadas en inglés</span>
+        <div class="eqline">sperm + seminal fluid = semen
+
+46 (2n) --meiosis--> 23 (n) + 23 (n) = 46 (2n) zygote</div>
+      </div>
+      <div class="ojo">
+        <span class="lbl">Ojo acá</span>
+        <ul>
+          <li><b>vas deferens</b>, no «vas defenders». Está mal en tu dibujo.</li>
+          <li><b>Testes</b> es plural; en singular es <i>testis</i>.</li>
+          <li>Si te piden <i>«the equation»</i>, quieren la fórmula tal cual, no un párrafo.</li>
+        </ul>
+      </div>
+      <details class="ej"><summary><span>Name the four parts of the male system in order, from where sperm is made to where it exits</span><span class="ver">Ver</span></summary><div class="ej-sol"><p><b>Testes → epididymis → vas deferens → urethra.</b></p></div></details>
+      <button class="btn btn-done"></button>
+    </div>
+  </details>
+
+  <div class="card">
+    <h2>La noche antes</h2>
+    <p class="lead">Cinco cosas. Si marcas las cinco, estás lista.</p>
+    <div class="check">
+      <label><input type="checkbox" data-c="c1"><span>Dibujo <b>los dos aparatos de memoria</b>, en una hoja en blanco, y les pongo los nombres sin mirar.</span></label>
+      <label><input type="checkbox" data-c="c2"><span>Digo en voz alta <b>el recorrido del espermatozoide</b> y <b>el del óvulo</b>, en orden.</span></label>
+      <label><input type="checkbox" data-c="c3"><span>Escribo <b>las 4 fases del ciclo con sus días</b> y señalo dónde va el pico de LH.</span></label>
+      <label><input type="checkbox" data-c="c4"><span>Repito <b>la tabla de espermatogénesis vs ovogénesis</b>: los 4 renglones.</span></label>
+      <label><input type="checkbox" data-c="c5"><span>Reviso <b>las seis correcciones</b> de arriba, sobre todo lo de la inyección y lo de la fase folicular.</span></label>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h2>¿Lista? Pruébate</h2>
+    <p>Simulador de 20 preguntas con reloj. Se califica solo y al final te explica cada respuesta — también las que acertaste.</p>
+    <a class="btn" href="simulador-biologia.html">Abrir el simulador →</a>
+  </div>
+
+  <div class="card">
+    <h2>De dónde salió cada cosa</h2>
+    <p class="lead">Para que puedas citar las fuentes, como te pide la profe.</p>
+    <ul style="margin:0;padding-left:19px;font-size:.93rem">
+      <li><b>Lo de tu cuaderno</b> — 14 fotos de tus apuntes del 9, 18, 23, 25 y 30 de noviembre de 2026. Esa es la fuente principal y el orden del temario sale de ahí.</li>
+      <li><b>Anatomía y ciclo menstrual</b> — <i>Office on Women's Health</i>, Departamento de Salud de EE. UU. (womenshealth.gov) y <i>MedlinePlus</i>, Biblioteca Nacional de Medicina de EE. UU. (medlineplus.gov).</li>
+      <li><b>Métodos anticonceptivos y efectividad</b> — Organización Mundial de la Salud, <i>Family planning / contraception</i> (who.int) y los <i>Medical Eligibility Criteria</i> de la misma OMS.</li>
+      <li><b>Anticoncepción de emergencia</b> — OMS, hoja informativa de anticoncepción de emergencia.</li>
+      <li><b>ITS</b> — OMS, <i>Sexually transmitted infections</i> (who.int).</li>
+      <li><b>Gametogénesis y meiosis</b> — <i>Molecular Biology of the Cell</i> (Alberts y otros), capítulo de meiosis, disponible en NCBI Bookshelf.</li>
+    </ul>
+    <p class="evid">Si la profe pide el formato de cita, dile que son fuentes institucionales (OMS, NIH) y un libro de texto universitario; cualquiera de esas aguanta una bibliografía.</p>
+  </div>
+
+  <footer>Hecho para Emilia · diciembre de 2026 · con amor de tu papá 💜</footer>
+</div>
+
+<script>
+(function(){
+var N=8;
+var LS={}; try{LS=window.localStorage}catch(e){LS=null}
+function get(k){try{return LS?LS.getItem(k):null}catch(e){return null}}
+function set(k,v){try{if(LS)LS.setItem(k,v)}catch(e){}}
+var $=function(id){return document.getElementById(id)};
+
+var hechas={};
+try{hechas=JSON.parse(get("bio2_ses")||"{}")}catch(e){hechas={}}
+var SES=[
+ {n:1,t:"Sistema reproductor masculino"},
+ {n:2,t:"Sistema reproductor femenino"},
+ {n:3,t:"Gametogénesis y meiosis"},
+ {n:4,t:"El ciclo menstrual: las 4 fases"},
+ {n:5,t:"Las cuatro hormonas y la gráfica"},
+ {n:6,t:"Anticonceptivos: barrera y hormonales"},
+ {n:7,t:"Emergencia e ITS"},
+ {n:8,t:"El vocabulario en inglés"}
+];
+function pintaProgreso(){
+  var k=0,i;
+  for(i=1;i<=N;i++){
+    var el=$("s"+i), btn=el.querySelector(".btn-done");
+    if(hechas[i]){el.classList.add("done");btn.textContent="Hecha ✓";k++;}
+    else{el.classList.remove("done");btn.textContent="Marcar sesión "+i+" como hecha";}
+  }
+  $("pNum").textContent=k;
+  $("pBar").style.width=(k/N*100)+"%";
+  $("pMsg").textContent = k===0 ? "Arranca por las seis correcciones de arriba y después por la sesión 1."
+    : k===N ? "Las ocho listas. Ahora el simulador hasta que la nota no baje. 🎉"
+    : "Vas "+k+" de "+N+". Te quedan "+(N-k)+".";
+  pintaCal();
+}
+for(var i=1;i<=N;i++){(function(n){
+  $("s"+n).querySelector(".btn-done").addEventListener("click",function(ev){
+    ev.preventDefault();
+    hechas[n]=!hechas[n];
+    set("bio2_ses",JSON.stringify(hechas));
+    pintaProgreso();
+  });
+})(i)}
+
+var chk={};
+try{chk=JSON.parse(get("bio2_chk")||"{}")}catch(e){chk={}}
+Array.prototype.forEach.call(document.querySelectorAll('[data-c]'),function(b){
+  var k=b.getAttribute("data-c");
+  b.checked=!!chk[k];
+  b.addEventListener("change",function(){chk[k]=b.checked;set("bio2_chk",JSON.stringify(chk))});
+});
+
+var DOW=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+var MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+function hoy0(){var d=new Date();d.setHours(0,0,0,0);return d}
+function parseF(v){var p=v.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function dstr(d){return DOW[d.getDay()]}
+function nstr(d){return d.getDate()+" "+MES[d.getMonth()]}
+
+var fIn=$("fecha");
+var guard=get("bio2_fecha");
+if(guard){fIn.value=guard}
+fIn.addEventListener("change",function(){set("bio2_fecha",fIn.value);pintaCal()});
+
+function pintaCal(){
+  var v=fIn.value;
+  if(!v){$("cdBig").textContent="Pon la fecha y te reparto las sesiones";$("cdSub").textContent="Se guarda sola en este dispositivo.";$("calCard").classList.add("hide");return}
+  var ex=parseF(v), h=hoy0();
+  var dias=Math.round((ex-h)/86400000);
+  var pend=[];for(var i=1;i<=N;i++){if(!hechas[i])pend.push(SES[i-1])}
+  if(dias<0){$("cdBig").textContent="Esa fecha ya pasó";$("cdSub").textContent="¿Cómo te fue? Cuéntale a tu papá.";$("calCard").classList.add("hide");return}
+  $("cdBig").textContent = dias===0?"¡Es hoy! 💪":dias===1?"Falta 1 día":"Faltan "+dias+" días";
+  $("cdSub").textContent = pend.length===0?"Ya hiciste las ocho sesiones. Repite el simulador.":
+    "Te quedan "+pend.length+(pend.length>1?" sesiones":" sesión")+" y "+(dias||1)+" día"+(dias===1?"":"s")+".";
+  $("calCard").classList.remove("hide");
+  $("calIntro").textContent = pend.length===0
+    ? "Todo hecho. Estos días son para repetir el simulador."
+    : "Se reparte solo. Si marcas una sesión como hecha, el resto se vuelve a acomodar.";
+
+  var hueco=Math.max(dias,1), cont=$("cal"); cont.innerHTML="";
+  var porDia=pend.length?Math.ceil(pend.length/hueco):0, idx=0;
+  for(var d=0; d<=dias; d++){
+    var f=new Date(h.getTime()+d*86400000);
+    var box=document.createElement("div"); box.className="dia";
+    if(d===0)box.classList.add("hoy");
+    if(d===dias)box.classList.add("dia-parcial");
+    var toca=[];
+    if(d<dias){for(var q=0;q<porDia&&idx<pend.length;q++){toca.push(pend[idx++])}}
+    var what = d===dias ? "<b>EXAMEN DE BIOLOGÍA</b>"
+      : toca.length ? toca.map(function(s){return "Sesión "+s.n+" · "+s.t}).join("<br>")
+      : (idx>=pend.length ? "Simulador + repasar lo que falle" : "Libre");
+    var sub = d===dias ? "Los nombres se escriben bien. Nada en blanco."
+      : toca.length ? (toca.length>1?"Dos seguidas, con descanso en la mitad":"~30 minutos") : "";
+    box.innerHTML='<div class="d-when"><span class="d-dow">'+(d===0?"hoy":dstr(f))+'</span><span class="d-num">'+nstr(f)+'</span></div>'+
+                  '<div><div class="d-what">'+what+'</div>'+(sub?'<div class="d-sub">'+sub+'</div>':'')+'</div>';
+    cont.appendChild(box);
+  }
+}
+pintaProgreso();
+})();
+</script>
+</body>
+</html>

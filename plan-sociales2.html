@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sociales · 2.º periodo · Plan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Lexend:wght@400;500;600;700&family=Gochi+Hand&display=swap">
+<style>
+:root{
+  --paper:#F7F4FB;--sheet:#fff;--ink:#2A2140;--soft:#6B6283;--line:#E4DDF0;
+  --violet:#7B3FE4;--pink:#E8418A;--teal:#0F7C80;--mango:#E07A00;--lima:#4E8C1E;--rojo:#D32F4A;
+  --violet-soft:#F2EBFF;--pink-soft:#FFEDF5;--teal-soft:#E3F6F6;--mango-soft:#FFF2DE;--lima-soft:#EEF8E2;--rojo-soft:#FFEBEE;
+  --on:#fff;
+  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --body:"Lexend","Segoe UI",system-ui,sans-serif;
+  --hand:"Gochi Hand",cursive;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --paper:#16121F;--sheet:#211B2E;--ink:#F1ECFA;--soft:#B3A9C9;--line:#3A3150;
+  --violet:#A98BFF;--pink:#FF6FAE;--teal:#4FC9C9;--mango:#FFB454;--lima:#A8D96A;--rojo:#FF7585;
+  --violet-soft:#2C2342;--pink-soft:#36203A;--teal-soft:#15323A;--mango-soft:#3A2E1B;--lima-soft:#243318;--rojo-soft:#3A1E26;
+  --on:#16121F;color-scheme:dark;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55;
+  padding:26px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px));
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1{font-family:var(--display);font-size:clamp(2rem,7.5vw,3rem);margin:0;line-height:1.04;letter-spacing:-.02em}
+h2{font-family:var(--display);font-size:clamp(1.3rem,4.5vw,1.7rem);margin:0;line-height:1.15}
+h3{font-family:var(--display);font-size:1.08rem;margin:0}
+h4{margin:0;font-family:var(--display);font-size:.98rem}
+p{margin:0}
+a{color:var(--violet)}
+ul,ol{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:6px}
+.hand{font-family:var(--hand);font-size:1.35rem;color:var(--pink);line-height:1}
+.lead{font-size:1.05rem;color:var(--soft)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.back{text-decoration:none;font-weight:600;font-size:.92rem;color:var(--soft);
+  border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--sheet)}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:20px;padding:20px;
+  display:flex;flex-direction:column;gap:14px}
+.countdown{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;border:0;
+  border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.countdown label{font-size:.9rem;opacity:.92;font-weight:600}
+.countdown input[type=date]{font-family:var(--body);font-size:1rem;padding:10px 12px;border-radius:12px;
+  border:0;background:rgba(255,255,255,.95);color:#2A2140;width:100%;max-width:260px}
+.cd-big{font-family:var(--display);font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.1}
+.cd-sub{font-size:.95rem;opacity:.93}
+.bar{height:14px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--teal),var(--lima));transition:width .4s ease}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--soft);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fix{border-radius:16px;padding:15px 16px;background:var(--rojo-soft);border-left:5px solid var(--rojo);
+  display:flex;flex-direction:column;gap:7px}
+.fix .mal{font-family:var(--mono);font-size:.88rem;background:rgba(211,47,74,.12);padding:7px 10px;border-radius:9px}
+.fix .bien{font-size:.95rem}
+.fix .bien b{color:var(--lima)}
+.ses{background:var(--sheet);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.ses>summary{list-style:none;cursor:pointer;padding:17px 19px;display:flex;gap:13px;align-items:center}
+.ses>summary::-webkit-details-marker{display:none}
+.ses .num{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--display);font-size:1.05rem;background:var(--violet-soft);color:var(--violet)}
+.ses[open] .num{background:var(--violet);color:#fff}
+.ses .stit{font-family:var(--display);font-size:1.06rem;line-height:1.2}
+.ses .ssub{font-size:.85rem;color:var(--soft)}
+.ses .cuerpo{padding:0 19px 19px;display:flex;flex-direction:column;gap:14px}
+.box{border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.box.truco{background:var(--teal-soft);border-left:4px solid var(--teal)}
+.box.ojo{background:var(--mango-soft);border-left:4px solid var(--mango)}
+.box.truco h4{color:var(--teal)}
+.box.ojo h4{color:var(--mango)}
+.ej{border:1px dashed var(--line);border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:9px}
+.ej .preg{font-weight:600;font-size:.96rem}
+.ej button{align-self:flex-start;font-family:var(--body);font-weight:600;font-size:.88rem;cursor:pointer;
+  border:1px solid var(--line);background:var(--paper);color:var(--soft);border-radius:999px;padding:7px 14px}
+.ej .resp{display:none;font-size:.94rem;background:var(--lima-soft);border-left:4px solid var(--lima);
+  border-radius:11px;padding:11px 13px}
+.ej.abierto .resp{display:block}
+.chk{display:flex;flex-direction:column;gap:9px}
+.chk label{display:flex;gap:11px;align-items:flex-start;font-size:.96rem;cursor:pointer}
+.chk input{margin-top:3px;width:19px;height:19px;accent-color:var(--violet);flex:0 0 auto}
+.cal{display:flex;flex-direction:column;gap:8px}
+.cal .dia{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;
+  border-bottom:1px solid var(--line);padding-bottom:8px}
+.cal .fecha{font-family:var(--mono);font-size:.84rem;color:var(--violet);font-weight:700;white-space:nowrap}
+.fuentes{font-size:.9rem;color:var(--soft)}
+.fuentes li{line-height:1.45}
+.cta{display:inline-block;text-decoration:none;font-weight:700;background:var(--violet);color:#fff;
+  border-radius:14px;padding:14px 22px;text-align:center}
+.pill{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;background:var(--violet-soft);color:var(--violet)}
+
+.chk>label{display:flex;gap:11px;align-items:center;font-size:.96rem;cursor:pointer;
+  background:var(--violet-soft);border-radius:13px;padding:12px 15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <span class="hand">Para Emilia 💜</span>
+  <a class="back" href="index.html">← Todas las materias</a>
+</div>
+<div>
+  <span class="pill">🌎 Sociales · segundo periodo</span>
+  <h1 style="margin-top:10px">Tu plan de estudio</h1>
+</div>
+<p class="lead">6 sesiones armadas con las fotos de tu cuaderno que mandaste el 8 de diciembre. No van en el orden en que te dieron los temas, sino en el orden en que una te sirve para entender la siguiente. Al final de todo están las fuentes citadas, como te pide la profe.</p>
+
+<div class="countdown">
+  <label for="fecha">¿Qué día es el examen?</label>
+  <input type="date" id="fecha">
+  <div class="cd-big" id="cdBig">Pon la fecha y te reparto las sesiones día por día.</div>
+  <div class="cd-sub" id="cdSub"></div>
+</div>
+
+<div class="card">
+  <h2>Cómo vas</h2>
+  <div class="bar"><i id="barra"></i></div>
+  <p id="progreso" style="font-size:.95rem;color:var(--soft)">0 de 6 sesiones estudiadas.</p>
+</div>
+
+<div class="card" id="calendario" style="display:none">
+  <h2>Tu calendario</h2>
+  <div class="cal" id="calBody"></div>
+</div>
+
+<div class="card">
+  <h2>Lo que entra</h2>
+  <div class="tabla-wrap"><table><tr><th>Fecha del cuaderno</th><th>Tema</th></tr><tr><td style='white-space:nowrap'><b>9-nov</b></td><td>Constitucionalidad y Estado de derecho: origen del constitucionalismo moderno, principios, supremacía constitucional</td></tr><tr><td style='white-space:nowrap'><b>9-nov</b></td><td>Control de constitucionalidad, órganos de control (Procuraduría y Fiscalía) y división de poderes</td></tr><tr><td style='white-space:nowrap'><b>23-nov</b></td><td>La revolución de las 13 colonias y la independencia de Estados Unidos</td></tr><tr><td style='white-space:nowrap'><b>24-nov</b></td><td>La Constitución de Estados Unidos: república federal y tres ramas</td></tr><tr><td style='white-space:nowrap'><b>30-nov</b></td><td>La Revolución Industrial: origen, revolución agrícola y acumulación de capital</td></tr><tr><td style='white-space:nowrap'><b>1-dic</b></td><td>Recursos naturales y energía: carbón y hierro</td></tr></table></div>
+</div>
+
+<div class="card">
+  <h2>🔴 Lo que tienes mal en el cuaderno</h2>
+  <p style="font-size:.95rem;color:var(--soft)">Esto no son errores de manual: están escritos en tus propias hojas. Arranca por acá, porque es lo único que estudiando el cuaderno tal cual no vas a corregir.</p>
+  <div class='fix'><h4>🔴 Corrección 1</h4><div class='mal'>«Procuraduría: es la encargada de sancionar a aquellas personas que atenten contra el presupuesto.»</div><p class='bien'>Esa es la <b>Contraloría</b>, no la Procuraduría. La Contraloría ejerce el <b>control fiscal</b>: vigila cómo se gasta la plata pública. La <b>Procuraduría</b> ejerce el <b>control disciplinario</b> sobre los servidores públicos (los investiga y los sanciona por faltas en su cargo) y defiende los derechos humanos. Son dos entidades distintas y la pregunta de examen casi siempre es justo esa.</p><p style='font-size:.9rem;color:var(--soft)'>Truco para no confundirlas: Contraloría → <i>contar la plata</i>. Procuraduría → <i>procurar que el funcionario se porte bien</i>. Fiscalía → <i>investiga delitos</i>.</p></div><div class='fix'><h4>🔴 Corrección 2</h4><div class='mal'>«El constitucionalismo moderno emergió a finales del Siglo XVII (18)…»</div><p class='bien'>Ahí se contradice sola: escribió <b>XVII</b> en romano y <b>18</b> en el paréntesis. La buena es <b>siglo XVIII</b>, o sea finales de los años 1700, porque los dos hechos que lo detonan son la independencia de Estados Unidos (<b>1776</b>) y la Revolución Francesa (<b>1789</b>).</p><p style='font-size:.9rem;color:var(--soft)'>Regla rápida: el siglo es el número de la fecha más uno. 1776 → siglo XVIII. 1870 → siglo XIX.</p></div><div class='fix'><h4>🔴 Corrección 3</h4><div class='mal'>«una revolución caracterizada por el <u>acercamiento</u> de tierras comunales…»</div><p class='bien'>Es <b>cercamiento</b> (en inglés <i>enclosures</i>): a las tierras comunales les pusieron <b>cercas</b> y pasaron a ser propiedad privada. «Acercamiento» significa lo contrario de lo que pasó. Una letra cambia todo el concepto.</p><p style='font-size:.9rem;color:var(--soft)'>Y es un concepto clave: el cercamiento dejó sin tierra a los campesinos, y esos campesinos sin tierra son la mano de obra que se va a las fábricas de las ciudades.</p></div><div class='fix'><h4>Corrección 4</h4><div class='mal'>«La división de poderes: Princio de contención»</div><p class='bien'><b>Principio</b> de contención.</p></div><div class='fix'><h4>Corrección 5</h4><div class='mal'>«la declaración de independencia, <u>redactaba</u> principalmente por <u>thomas jefferson</u>»</div><p class='bien'><b>redactada</b> (participio, no imperfecto) y <b>Thomas Jefferson</b> con mayúsculas.</p></div><div class='fix'><h4>Corrección 6</h4><div class='mal'>Nombres propios escritos como suenan: «massacnussetts», «new hamshire», «Pennsyvania», «mary land», «George Wasnington», «concora», «gran bretaña».</div><p class='bien'><b>Massachusetts · New Hampshire · Pennsylvania · Maryland · George Washington · Concord · Gran Bretaña</b>.</p><p style='font-size:.9rem;color:var(--soft)'>En Sociales los nombres propios se califican, y van con mayúscula inicial siempre.</p></div><div class='fix'><h4>Corrección 7</h4><div class='mal'>«Entre los siglos XVII y XVIII, Gran Bretaña estableció trece colonias…»</div><p class='bien'>Matiz que suma puntos: las primeras colonias (Virginia, 1607; Massachusetts, 1620) las fundó <b>Inglaterra</b>. <b>Gran Bretaña</b> nace en <b>1707</b>, cuando se unen Inglaterra y Escocia. Si lo escribes así, demuestras que entendiste la cronología y no solo la copiaste.</p></div>
+  <p style="font-size:.9rem;color:var(--soft)"><b>Importante:</b> si la profe explicó algo distinto en clase, en el examen contesta lo que ella enseñó y esto guárdalo aparte. No es para discutirle en una hoja calificada.</p>
+</div>
+
+<h2>Las 6 sesiones</h2>
+<details class="ses" id="ses1">
+  <summary><span class="num">1</span><span><span class="stit">Constitucionalismo moderno y Estado de derecho</span><br><span class="ssub">Cuaderno del 9 de noviembre · primera parte</span></span></summary>
+  <div class="cuerpo">
+    <p>El constitucionalismo moderno nació a finales del <b>siglo XVIII</b> con un objetivo muy concreto: <b>ponerle fin al poder absoluto e ilimitado de los monarcas</b>. Antes, el rey era la ley. Después, la ley está por encima del rey.</p>
+<p>Sus dos principios rectores:</p>
+<ul>
+<li><b>Soberanía popular:</b> todo poder político legítimo emana del pueblo. Nadie manda porque Dios lo puso ahí; manda porque el pueblo se lo permitió.</li>
+<li><b>Sujeción al derecho:</b> ese poder tiene que estar regulado rigurosamente por normas. Al que gobierna también lo manda la ley.</li>
+</ul>
+<p>Los dos procesos históricos que lo detonan: la <b>independencia de Estados Unidos (1776)</b> y la <b>Revolución Francesa (1789)</b>.</p>
+    <div class="box truco"><h4>🔑 El truco</h4><p>«Estado de derecho» significa literalmente: <b>un Estado donde el que manda también obedece</b>. Si el presidente puede saltarse la ley, no hay Estado de derecho aunque exista una constitución escrita.</p></div>
+    <div class="box ojo"><h4>⚠️ Ojo acá</h4><p>La fecha. Tu cuaderno dice «siglo XVII (18)» y eso está mal escrito: es el <b>siglo XVIII</b>. Si te preguntan el siglo, responde XVIII; si te preguntan los hechos, responde 1776 y 1789.</p></div>
+    <h4 style="margin-top:4px">Ponte a prueba</h4>
+    <div class='ej' id='ej1_0'><p class='preg'>¿Cuál era el objetivo prioritario con el que nació el constitucionalismo moderno?</p><button type='button' onclick="document.getElementById('ej1_0').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Poner fin al poder absoluto e ilimitado de los monarcas.</div></div><div class='ej' id='ej1_1'><p class='preg'>Nombra los dos procesos revolucionarios que lo hicieron posible, con su año.</p><button type='button' onclick="document.getElementById('ej1_1').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>La independencia de Estados Unidos (1776) y la Revolución Francesa (1789).</div></div><div class='ej' id='ej1_2'><p class='preg'>¿Qué quiere decir que el poder político «emana de la soberanía popular»?</p><button type='button' onclick="document.getElementById('ej1_2').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Que el poder legítimo viene del pueblo, no de la voluntad de un rey ni de un derecho heredado.</div></div>
+    <label class="chk" style="margin-top:6px"><label><input type="checkbox" class="hecha" data-ses="1"> <b>Ya estudié esta sesión</b></label></label>
+  </div>
+</details><details class="ses" id="ses2">
+  <summary><span class="num">2</span><span><span class="stit">La Constitución como norma suprema</span><br><span class="ssub">Cuaderno del 9 de noviembre · segunda parte</span></span></summary>
+  <div class="cuerpo">
+    <p>La Constitución se ubica en el <b>vértice superior</b> del ordenamiento jurídico: es <b>la norma de las normas</b>. Todas las demás —leyes, decretos y reglamentos— deben subordinarse a ella.</p>
+<p>Eso se llama <b>principio de supremacía constitucional</b>, y tiene una consecuencia práctica: ninguna autoridad puede expedir una disposición que contradiga la Constitución. Si lo hace, esa norma se cae.</p>
+<p>Para que la supremacía no se quede en el papel, los Estados democráticos crean <b>mecanismos de control de constitucionalidad</b>, encomendados a tribunales o cortes especializadas. En Colombia ese tribunal es la <b>Corte Constitucional</b>.</p>
+    <div class="box truco"><h4>🔑 El truco</h4><p>Piénsalo como una pirámide: arriba la <b>Constitución</b>, debajo las <b>leyes</b>, más abajo los <b>decretos</b> y al final los <b>reglamentos</b>. Nada de lo de abajo puede contradecir lo de arriba.</p></div>
+    <div class="box ojo"><h4>⚠️ Ojo acá</h4><p>Tu cuaderno cierra la frase en «ninguna autoridad puede expedir disposiciones». Está incompleta: <b>ninguna autoridad puede expedir disposiciones que contraríen la Constitución</b>. Sin esa última parte la frase no dice nada.</p></div>
+    <h4 style="margin-top:4px">Ponte a prueba</h4>
+    <div class='ej' id='ej2_0'><p class='preg'>¿Por qué a la Constitución se le dice «la norma de las normas»?</p><button type='button' onclick="document.getElementById('ej2_0').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Porque está en el vértice del ordenamiento jurídico y todas las demás normas deben subordinarse a ella.</div></div><div class='ej' id='ej2_1'><p class='preg'>¿Para qué existe el control de constitucionalidad?</p><button type='button' onclick="document.getElementById('ej2_1').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Para hacer efectiva la supremacía de la Constitución: revisar que las normas y actos de las autoridades no la contradigan.</div></div><div class='ej' id='ej2_2'><p class='preg'>¿A quién se le encomienda ese control, según tu cuaderno?</p><button type='button' onclick="document.getElementById('ej2_2').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>A tribunales o cortes especializadas. En Colombia, a la Corte Constitucional.</div></div>
+    <label class="chk" style="margin-top:6px"><label><input type="checkbox" class="hecha" data-ses="2"> <b>Ya estudié esta sesión</b></label></label>
+  </div>
+</details><details class="ses" id="ses3">
+  <summary><span class="num">3</span><span><span class="stit">Los órganos de control: la corrección más importante</span><br><span class="ssub">Cuaderno del 9 de noviembre · tercera parte</span></span></summary>
+  <div class="cuerpo">
+    <p>Acá está el punto que hay que aprender bien, porque tu cuaderno lo tiene cambiado:</p>
+<div class="tabla-wrap"><table>
+<tr><th>Entidad</th><th>De qué se encarga</th></tr>
+<tr><td><b>Contraloría</b></td><td><b>Control fiscal.</b> Vigila cómo se gastan los recursos públicos y sanciona a quien atente contra el presupuesto.</td></tr>
+<tr><td><b>Procuraduría</b></td><td><b>Control disciplinario.</b> Investiga y sanciona a los servidores públicos por faltas en el ejercicio de su cargo, y defiende los derechos humanos.</td></tr>
+<tr><td><b>Fiscalía</b></td><td>Lleva a cabo los <b>procesos judiciales</b>: investiga los delitos y acusa ante los jueces.</td></tr>
+</table></div>
+<p>Las tres atienden además las <b>acciones ciudadanas</b> en defensa de los derechos colectivos e individuales. Esa es la frase de tu cuaderno que sí está bien: sirven para que la Constitución «no sea una simple declaración formal de intenciones, sino un texto normativo vinculante y plenamente vigente».</p>
+    <div class="box truco"><h4>🔑 El truco</h4><p><b>Contraloría = contar la plata. Procuraduría = procurar que el funcionario se porte bien. Fiscalía = investigar delitos.</b> Repítelo tres veces y ya no se te vuelve a cruzar.</p></div>
+    <div class="box ojo"><h4>⚠️ Ojo acá</h4><p>🔴 Tu cuaderno le atribuye a la <b>Procuraduría</b> lo del presupuesto. Eso es de la <b>Contraloría</b>. Es el error más grave de toda la tanda y es justo el que suelen preguntar.</p></div>
+    <h4 style="margin-top:4px">Ponte a prueba</h4>
+    <div class='ej' id='ej3_0'><p class='preg'>¿Quién sanciona a quien atente contra el presupuesto público?</p><button type='button' onclick="document.getElementById('ej3_0').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>La Contraloría, mediante el control fiscal. (Ojo: tu cuaderno dice «Procuraduría» y está equivocado.)</div></div><div class='ej' id='ej3_1'><p class='preg'>¿Cuál es la función de la Procuraduría?</p><button type='button' onclick="document.getElementById('ej3_1').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>El control disciplinario sobre los servidores públicos y la defensa de los derechos humanos.</div></div><div class='ej' id='ej3_2'><p class='preg'>¿Y la de la Fiscalía?</p><button type='button' onclick="document.getElementById('ej3_2').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Llevar a cabo los procesos judiciales: investigar los delitos y acusar ante los jueces.</div></div><div class='ej' id='ej3_3'><p class='preg'>Completa: los órganos de control aseguran que la Constitución no sea una simple ______, sino un texto ______ y plenamente vigente.</p><button type='button' onclick="document.getElementById('ej3_3').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>…una simple declaración formal de intenciones, sino un texto normativo vinculante y plenamente vigente.</div></div>
+    <label class="chk" style="margin-top:6px"><label><input type="checkbox" class="hecha" data-ses="3"> <b>Ya estudié esta sesión</b></label></label>
+  </div>
+</details><details class="ses" id="ses4">
+  <summary><span class="num">4</span><span><span class="stit">La división de poderes</span><br><span class="ssub">Cuaderno del 9 de noviembre · cuarta parte</span></span></summary>
+  <div class="cuerpo">
+    <p>Teorizada por <b>Montesquieu</b>, la división de poderes es la <b>piedra angular del Estado democrático</b>. Se concibió para evitar <b>la tiranía y la concentración desmedida del mando</b>.</p>
+<p>Consiste en distribuir el poder público entre <b>tres ramas autónomas e independientes</b>:</p>
+<ul>
+<li><b>Ejecutiva</b> — gobierna y administra (presidente, ministros, alcaldes).</li>
+<li><b>Legislativa</b> — hace las leyes (Congreso).</li>
+<li><b>Judicial</b> — aplica las leyes y resuelve los conflictos (jueces y cortes).</li>
+</ul>
+<p>Esa idea se llama <b>principio de contención</b>: cada rama frena a las otras dos, para que ninguna se desborde.</p>
+    <div class="box truco"><h4>🔑 El truco</h4><p>Las tres ramas con un verbo cada una: el <b>Legislativo hace</b> la ley, el <b>Ejecutivo la aplica</b> gobernando, el <b>Judicial juzga</b> a quien no la cumple.</p></div>
+    <div class="box ojo"><h4>⚠️ Ojo acá</h4><p>En tu cuaderno dice «Princio de contención». Es <b>Principio</b>. Y ojo con el apellido: <b>Montesquieu</b>.</p></div>
+    <h4 style="margin-top:4px">Ponte a prueba</h4>
+    <div class='ej' id='ej4_0'><p class='preg'>¿Qué pensador teorizó la división de poderes y para evitar qué?</p><button type='button' onclick="document.getElementById('ej4_0').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Montesquieu, para evitar la tiranía y la concentración desmedida del mando.</div></div><div class='ej' id='ej4_1'><p class='preg'>Nombra las tres ramas del poder público y qué hace cada una.</p><button type='button' onclick="document.getElementById('ej4_1').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Ejecutiva (gobierna y administra), Legislativa (hace las leyes) y Judicial (aplica las leyes y resuelve los conflictos).</div></div><div class='ej' id='ej4_2'><p class='preg'>¿Qué quiere decir que las tres ramas sean «autónomas e independientes»?</p><button type='button' onclick="document.getElementById('ej4_2').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Que ninguna depende de las otras para funcionar y que cada una controla a las demás, de modo que el poder no se concentre.</div></div>
+    <label class="chk" style="margin-top:6px"><label><input type="checkbox" class="hecha" data-ses="4"> <b>Ya estudié esta sesión</b></label></label>
+  </div>
+</details><details class="ses" id="ses5">
+  <summary><span class="num">5</span><span><span class="stit">Las 13 colonias y la independencia de Estados Unidos</span><br><span class="ssub">Cuaderno del 23 y 24 de noviembre</span></span></summary>
+  <div class="cuerpo">
+    <p><b>Las colonias.</b> Entre los siglos XVII y XVIII se establecieron trece colonias en la costa atlántica de Norteamérica, agrupadas en <b>norte, centro y sur</b>. Las del norte basaron su economía en el <b>comercio marítimo, la pesca y la pequeña manufactura</b>.</p>
+<div class="tabla-wrap"><table>
+<tr><th>#</th><th>Colonia</th><th>#</th><th>Colonia</th></tr>
+<tr><td>1</td><td>Massachusetts</td><td>8</td><td>New York</td></tr>
+<tr><td>2</td><td>Rhode Island</td><td>9</td><td>New Jersey</td></tr>
+<tr><td>3</td><td>New Hampshire</td><td>10</td><td>Virginia</td></tr>
+<tr><td>4</td><td>Connecticut</td><td>11</td><td>Georgia</td></tr>
+<tr><td>5</td><td>Delaware</td><td>12</td><td>South Carolina</td></tr>
+<tr><td>6</td><td>Pennsylvania</td><td>13</td><td>North Carolina</td></tr>
+<tr><td>7</td><td>Maryland</td><td></td><td></td></tr>
+</table></div>
+<p><b>Causas políticas y económicas.</b> Tras la <b>Guerra de los Siete Años</b>, la corona británica buscó compensar sus deudas imponiendo <b>nuevos tributos y leyes mercantilistas</b> sobre las colonias <b>sin consultar a sus asambleas locales</b>. Medidas como la <b>Ley del Timbre</b>, los impuestos al té y las restricciones comerciales encendieron el lema <b>«no hay impuestos sin representación»</b>.</p>
+<p><b>Causas sociales.</b> La sociedad colonial tenía contrastes profundos entre comerciantes urbanos, artesanos, pequeños agricultores y grandes terratenientes, con poblaciones excluidas de plenos derechos. Y la <b>prohibición británica de expandirse hacia el oeste tras 1763</b> frustró a colonos y campesinos que buscaban tierras cultivables.</p>
+<p><b>La lucha armada.</b> El conflicto escaló con el <b>motín del té de Boston (1773)</b> y la convocatoria del primer y segundo Congreso Continental. En <b>1775</b> estallaron los primeros enfrentamientos en <b>Lexington y Concord</b>, y se consolidó el Ejército Continental bajo el mando de <b>George Washington</b>.</p>
+<p><b>La Declaración (1776).</b> El <b>4 de julio de 1776</b> el Segundo Congreso Continental aprobó en <b>Filadelfia</b> la Declaración de Independencia, <b>redactada</b> principalmente por <b>Thomas Jefferson</b>. Proclamó la ruptura con la corona y expuso principios ilustrados: todos los seres humanos nacen iguales y tienen derechos inalienables a <b>la vida, la libertad y la búsqueda de la felicidad</b>.</p>
+<p><b>La Constitución (1787).</b> Tras superar las debilidades del primer gobierno confederal, los delegados reunidos en la <b>Convención de Filadelfia de 1787</b> redactaron la Constitución. Esa carta magna creó una <b>república federal</b> que equilibró un gobierno central fuerte con la autonomía de los estados, y organizó el poder público en las tres ramas independientes.</p>
+    <div class="box truco"><h4>🔑 El truco</h4><p>Memoriza la cadena de fechas y te queda el tema entero: <b>1763</b> prohibición de ir al oeste → <b>1773</b> motín del té → <b>1775</b> Lexington y Concord → <b>1776</b> Declaración → <b>1787</b> Constitución.</p></div>
+    <div class="box ojo"><h4>⚠️ Ojo acá</h4><p>Las trece colonias llevan <b>mayúscula</b> y se escriben en inglés. Las que más se equivocan: <b>Massachusetts</b> (dos s, dos t), <b>Pennsylvania</b> (dos n), <b>New Hampshire</b>, <b>Maryland</b> (una sola palabra), <b>Connecticut</b>.</p></div>
+    <h4 style="margin-top:4px">Ponte a prueba</h4>
+    <div class='ej' id='ej5_0'><p class='preg'>¿Por qué la corona británica subió los impuestos a las colonias?</p><button type='button' onclick="document.getElementById('ej5_0').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Para compensar las deudas que le dejó la Guerra de los Siete Años.</div></div><div class='ej' id='ej5_1'><p class='preg'>¿Qué quiere decir el lema «no hay impuestos sin representación»?</p><button type='button' onclick="document.getElementById('ej5_1').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Que a las colonias les cobraban tributos sin consultar a sus asambleas locales, es decir, sin que ellas tuvieran voz en las decisiones que las afectaban.</div></div><div class='ej' id='ej5_2'><p class='preg'>¿Qué pasó en 1763 y por qué molestó a los colonos?</p><button type='button' onclick="document.getElementById('ej5_2').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>La corona británica prohibió expandir los asentamientos hacia el oeste, y eso frustró a colonos y campesinos que buscaban nuevas tierras cultivables.</div></div><div class='ej' id='ej5_3'><p class='preg'>¿Quién redactó la Declaración de Independencia y en qué fecha se aprobó?</p><button type='button' onclick="document.getElementById('ej5_3').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Thomas Jefferson, principalmente. Se aprobó el 4 de julio de 1776 en Filadelfia.</div></div><div class='ej' id='ej5_4'><p class='preg'>Según la Declaración, ¿cuáles son los tres derechos inalienables?</p><button type='button' onclick="document.getElementById('ej5_4').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>La vida, la libertad y la búsqueda de la felicidad.</div></div><div class='ej' id='ej5_5'><p class='preg'>¿Qué forma de Estado creó la Constitución de 1787?</p><button type='button' onclick="document.getElementById('ej5_5').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Una república federal, que equilibró un gobierno central fuerte con la autonomía de los estados.</div></div>
+    <label class="chk" style="margin-top:6px"><label><input type="checkbox" class="hecha" data-ses="5"> <b>Ya estudié esta sesión</b></label></label>
+  </div>
+</details><details class="ses" id="ses6">
+  <summary><span class="num">6</span><span><span class="stit">La Revolución Industrial</span><br><span class="ssub">Cuaderno del 30 de noviembre y el 1.º de diciembre</span></span></summary>
+  <div class="cuerpo">
+    <p><b>Origen y alcance.</b> Fue un profundo proceso de transformación <b>económica, tecnológica y social</b> iniciado en <b>Gran Bretaña a mediados del siglo XVIII</b> y extendido después por Europa y Norteamérica. Supuso el paso definitivo de una <b>economía agraria y artesanal, basada en el trabajo manual</b>, hacia una <b>economía urbana e industrial, dominada por la producción mecanizada en fábricas</b>.</p>
+<p><b>La revolución agrícola previa.</b> Antes del despegue fabril, Gran Bretaña vivió una revolución agrícola caracterizada por el <b>cercamiento de las tierras comunales</b> y la introducción de nuevas técnicas de cultivo, como la <b>rotación cuatrienal sin barbecho</b>. Las sembradoras mecánicas, los abonos y la selección ganadera multiplicaron la productividad del campo y garantizaron alimentos abundantes.</p>
+<p><b>Acumulación de capital y sistema financiero.</b></p>
+<ol>
+<li>Durante los siglos XVII y XVIII, el dominio marítimo y colonial británico permitió acumular enormes fortunas del comercio atlántico.</li>
+<li>Esa acumulación de capital comercial proporcionó los recursos financieros indispensables.</li>
+<li>Se desarrollaron bancos privados, sociedades por acciones y créditos estables.</li>
+</ol>
+<p><b>Recursos naturales y energía.</b> Gran Bretaña contaba con abundantes yacimientos de <b>carbón mineral y hierro</b>, situados a poca profundidad y cerca de ríos navegables y puertos marítimos. El <b>carbón</b> se convirtió en la fuente energética para alimentar las máquinas de vapor; el <b>hierro</b> permitió fabricar herramientas, estructuras industriales y rieles de ferrocarril.</p>
+    <div class="box truco"><h4>🔑 El truco</h4><p>La pregunta típica es «¿por qué empezó en Gran Bretaña y no en otro lado?». La respuesta son cuatro cosas juntas: <b>comida de sobra</b> (revolución agrícola), <b>plata</b> (capital colonial y bancos), <b>energía y materia prima</b> (carbón y hierro a la mano) y <b>mano de obra</b> (los campesinos que el cercamiento dejó sin tierra).</p></div>
+    <div class="box ojo"><h4>⚠️ Ojo acá</h4><p>🔴 Es <b>cercamiento</b> de las tierras comunales, no «acercamiento». Les pusieron cercas y las volvieron privadas. Y es <b>rotación cuatrienal sin barbecho</b>: el barbecho era dejar la tierra descansando sin sembrar, y la novedad fue justamente poder sembrar siempre.</p></div>
+    <h4 style="margin-top:4px">Ponte a prueba</h4>
+    <div class='ej' id='ej6_0'><p class='preg'>¿De qué tipo de economía a qué tipo de economía se pasó?</p><button type='button' onclick="document.getElementById('ej6_0').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>De una economía agraria y artesanal basada en el trabajo manual, a una economía urbana e industrial dominada por la producción mecanizada en fábricas.</div></div><div class='ej' id='ej6_1'><p class='preg'>¿Qué es el cercamiento de tierras comunales?</p><button type='button' onclick="document.getElementById('ej6_1').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Poner cercas a las tierras que eran de uso común y convertirlas en propiedad privada. Dejó sin tierra a muchos campesinos, que terminaron siendo la mano de obra de las fábricas.</div></div><div class='ej' id='ej6_2'><p class='preg'>¿Qué es el barbecho y por qué fue novedosa la rotación cuatrienal?</p><button type='button' onclick="document.getElementById('ej6_2').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>El barbecho era dejar la tierra sin sembrar un tiempo para que se recuperara. La rotación cuatrienal permitió cultivarla todo el tiempo alternando cultivos, sin perder fertilidad.</div></div><div class='ej' id='ej6_3'><p class='preg'>Explica para qué sirvió el carbón y para qué el hierro.</p><button type='button' onclick="document.getElementById('ej6_3').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>El carbón fue la fuente de energía de las máquinas de vapor. El hierro sirvió para fabricar herramientas, estructuras industriales y rieles de ferrocarril.</div></div><div class='ej' id='ej6_4'><p class='preg'>¿De dónde salió el capital que financió la industrialización británica?</p><button type='button' onclick="document.getElementById('ej6_4').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Del dominio marítimo y colonial de los siglos XVII y XVIII, que permitió acumular fortunas con el comercio atlántico, y del desarrollo de bancos privados, sociedades por acciones y créditos estables.</div></div>
+    <label class="chk" style="margin-top:6px"><label><input type="checkbox" class="hecha" data-ses="6"> <b>Ya estudié esta sesión</b></label></label>
+  </div>
+</details>
+
+<div class="card">
+  <h2>🌙 La noche antes</h2>
+  <div class="chk" id="checklist">
+    <label><input type="checkbox" class="ck" data-k="1"> Leí las correcciones del cuaderno otra vez (son las que más se preguntan).</label>
+    <label><input type="checkbox" class="ck" data-k="2"> Hice el simulador completo al menos una vez.</label>
+    <label><input type="checkbox" class="ck" data-k="3"> Repasé solo las sesiones donde fallé.</label>
+    <label><input type="checkbox" class="ck" data-k="4"> Dejé lista la maleta, el lápiz y el borrador.</label>
+    <label><input type="checkbox" class="ck" data-k="5"> Me acuesto temprano. Trasnochar no sirve, está probado.</label>
+  </div>
+</div>
+
+<div class="card" style="align-items:flex-start">
+  <h2>¿Lista?</h2>
+  <p style="font-size:.97rem">El simulador tiene 20 preguntas, reloj de 30 minutos, se califica solo y al final te explica cada respuesta y te dice qué sesión repasar.</p>
+  <a class="cta" href="simulador-sociales2.html">Presentar el simulador →</a>
+</div>
+
+<div class="card">
+  <h2>📚 De dónde salió esto</h2>
+  <p style="font-size:.95rem;color:var(--soft)">La profe te pide citar, así que acá está todo lo que se consultó:</p>
+  <ol class="fuentes"><li>Tu cuaderno de Sociales, 2.º periodo (9, 23, 24 y 30 de noviembre y 1.º de diciembre de 2026). <b>Fuente principal.</b></li><li>Constitución Política de Colombia (1991), arts. 113 (ramas del poder público), 117–118 (órganos de control y Procuraduría), 250 (Fiscalía) y 267 (control fiscal de la Contraloría). Corte Constitucional de Colombia.</li><li>Banco de la República — Banrepcultural, «Ramas del poder público» y «Órganos de control».</li><li>National Archives (EE. UU.), <i>Declaration of Independence: A Transcription</i> y <i>The Constitution of the United States</i>.</li><li>Encyclopaedia Britannica, entradas <i>American Revolution</i>, <i>Industrial Revolution</i> y <i>Enclosure</i>.</li></ol>
+</div>
+<script>
+const N=6, K="sociales2";
+const g=k=>{try{return JSON.parse(localStorage.getItem(K+"_"+k))}catch(e){return null}};
+const s=(k,v)=>{try{localStorage.setItem(K+"_"+k,JSON.stringify(v))}catch(e){}};
+
+const hechas=new Set(g("ses")||[]);
+document.querySelectorAll(".hecha").forEach(c=>{
+  const i=+c.dataset.ses;
+  c.checked=hechas.has(i);
+  c.addEventListener("change",()=>{
+    c.checked?hechas.add(i):hechas.delete(i);
+    s("ses",[...hechas]); pintar(); repartir();
+  });
+});
+function pintar(){
+  const n=hechas.size;
+  document.getElementById("barra").style.width=(n/N*100)+"%";
+  document.getElementById("progreso").textContent=
+    n===N?"¡Las "+N+" sesiones estudiadas! 🎉":n+" de "+N+" sesiones estudiadas.";
+}
+pintar();
+
+const chk=new Set(g("chk")||[]);
+document.querySelectorAll(".ck").forEach(c=>{
+  const k=c.dataset.k; c.checked=chk.has(k);
+  c.addEventListener("change",()=>{c.checked?chk.add(k):chk.delete(k); s("chk",[...chk]);});
+});
+
+const inp=document.getElementById("fecha");
+const gf=g("fecha"); if(gf) inp.value=gf;
+inp.addEventListener("change",()=>{s("fecha",inp.value); repartir();});
+
+const TITULOS=["Constitucionalismo moderno y Estado de derecho","La Constituci\u00f3n como norma suprema","Los \u00f3rganos de control: la correcci\u00f3n m\u00e1s importante","La divisi\u00f3n de poderes","Las 13 colonias y la independencia de Estados Unidos","La Revoluci\u00f3n Industrial"];
+function hoy0(){const h=new Date();h.setHours(0,0,0,0);return h}
+function repartir(){
+  const big=document.getElementById("cdBig"), sub=document.getElementById("cdSub"),
+        cal=document.getElementById("calendario"), body=document.getElementById("calBody");
+  if(!inp.value){big.textContent="Pon la fecha y te reparto las sesiones día por día.";sub.textContent="";cal.style.display="none";return}
+  const p=inp.value.split("-").map(Number), ex=new Date(p[0],p[1]-1,p[2]);
+  const dias=Math.round((ex-hoy0())/86400000);
+  big.textContent = dias>1?"Faltan "+dias+" días":dias===1?"Es mañana":dias===0?"¡Es hoy!":"Ya pasó";
+  const pend=[]; for(let i=1;i<=N;i++) if(!hechas.has(i)) pend.push(i);
+  sub.textContent = pend.length===0?"Y ya estudiaste todo. Solo repasa las correcciones.":
+    "Te quedan "+pend.length+(pend.length===1?" sesión":" sesiones")+" por estudiar.";
+  if(dias<0||pend.length===0){cal.style.display="none";return}
+  const ndias=Math.max(dias,1), porDia=Math.ceil(pend.length/ndias);
+  const fmt=new Intl.DateTimeFormat("es-CO",{weekday:"short",day:"numeric",month:"short"});
+  body.innerHTML=""; let idx=0;
+  for(let dd=0; dd<ndias && idx<pend.length; dd++){
+    const f=new Date(hoy0()); f.setDate(f.getDate()+dd);
+    const hoyDia=pend.slice(idx,idx+porDia); idx+=porDia;
+    if(!hoyDia.length) break;
+    const row=document.createElement("div"); row.className="dia";
+    row.innerHTML='<span class="fecha">'+(dd===0?"HOY":fmt.format(f))+'</span><span>'+
+      hoyDia.map(i=>i+". "+TITULOS[i-1]).join(" · ")+'</span>';
+    body.appendChild(row);
+  }
+  const row=document.createElement("div"); row.className="dia";
+  row.innerHTML='<span class="fecha" style="color:var(--pink)">EXAMEN</span><span><b>'+fmt.format(ex)+'</b> — repaso rápido de las correcciones y listo.</span>';
+  body.appendChild(row);
+  cal.style.display="flex";
+}
+repartir();
+</script></div>
+</body>
+</html>

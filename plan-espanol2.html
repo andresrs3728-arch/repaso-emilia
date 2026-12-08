@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Español · 2.º periodo · Plan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Lexend:wght@400;500;600;700&family=Gochi+Hand&display=swap">
+<style>
+:root{
+  --paper:#F7F4FB;--sheet:#fff;--ink:#2A2140;--soft:#6B6283;--line:#E4DDF0;
+  --violet:#7B3FE4;--pink:#E8418A;--teal:#0F7C80;--mango:#E07A00;--lima:#4E8C1E;--rojo:#D32F4A;
+  --violet-soft:#F2EBFF;--pink-soft:#FFEDF5;--teal-soft:#E3F6F6;--mango-soft:#FFF2DE;--lima-soft:#EEF8E2;--rojo-soft:#FFEBEE;
+  --on:#fff;
+  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --body:"Lexend","Segoe UI",system-ui,sans-serif;
+  --hand:"Gochi Hand",cursive;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --paper:#16121F;--sheet:#211B2E;--ink:#F1ECFA;--soft:#B3A9C9;--line:#3A3150;
+  --violet:#A98BFF;--pink:#FF6FAE;--teal:#4FC9C9;--mango:#FFB454;--lima:#A8D96A;--rojo:#FF7585;
+  --violet-soft:#2C2342;--pink-soft:#36203A;--teal-soft:#15323A;--mango-soft:#3A2E1B;--lima-soft:#243318;--rojo-soft:#3A1E26;
+  --on:#16121F;color-scheme:dark;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55;
+  padding:26px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px));
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1{font-family:var(--display);font-size:clamp(2rem,7.5vw,3rem);margin:0;line-height:1.04;letter-spacing:-.02em}
+h2{font-family:var(--display);font-size:clamp(1.3rem,4.5vw,1.7rem);margin:0;line-height:1.15}
+h3{font-family:var(--display);font-size:1.08rem;margin:0}
+h4{margin:0;font-family:var(--display);font-size:.98rem}
+p{margin:0}
+a{color:var(--violet)}
+ul,ol{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:6px}
+.hand{font-family:var(--hand);font-size:1.35rem;color:var(--pink);line-height:1}
+.lead{font-size:1.05rem;color:var(--soft)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.back{text-decoration:none;font-weight:600;font-size:.92rem;color:var(--soft);
+  border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--sheet)}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:20px;padding:20px;
+  display:flex;flex-direction:column;gap:14px}
+.countdown{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;border:0;
+  border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.countdown label{font-size:.9rem;opacity:.92;font-weight:600}
+.countdown input[type=date]{font-family:var(--body);font-size:1rem;padding:10px 12px;border-radius:12px;
+  border:0;background:rgba(255,255,255,.95);color:#2A2140;width:100%;max-width:260px}
+.cd-big{font-family:var(--display);font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.1}
+.cd-sub{font-size:.95rem;opacity:.93}
+.bar{height:14px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--teal),var(--lima));transition:width .4s ease}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--soft);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fix{border-radius:16px;padding:15px 16px;background:var(--rojo-soft);border-left:5px solid var(--rojo);
+  display:flex;flex-direction:column;gap:7px}
+.fix .mal{font-family:var(--mono);font-size:.88rem;background:rgba(211,47,74,.12);padding:7px 10px;border-radius:9px}
+.fix .bien{font-size:.95rem}
+.fix .bien b{color:var(--lima)}
+.ses{background:var(--sheet);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.ses>summary{list-style:none;cursor:pointer;padding:17px 19px;display:flex;gap:13px;align-items:center}
+.ses>summary::-webkit-details-marker{display:none}
+.ses .num{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--display);font-size:1.05rem;background:var(--violet-soft);color:var(--violet)}
+.ses[open] .num{background:var(--violet);color:#fff}
+.ses .stit{font-family:var(--display);font-size:1.06rem;line-height:1.2}
+.ses .ssub{font-size:.85rem;color:var(--soft)}
+.ses .cuerpo{padding:0 19px 19px;display:flex;flex-direction:column;gap:14px}
+.box{border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.box.truco{background:var(--teal-soft);border-left:4px solid var(--teal)}
+.box.ojo{background:var(--mango-soft);border-left:4px solid var(--mango)}
+.box.truco h4{color:var(--teal)}
+.box.ojo h4{color:var(--mango)}
+.ej{border:1px dashed var(--line);border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:9px}
+.ej .preg{font-weight:600;font-size:.96rem}
+.ej button{align-self:flex-start;font-family:var(--body);font-weight:600;font-size:.88rem;cursor:pointer;
+  border:1px solid var(--line);background:var(--paper);color:var(--soft);border-radius:999px;padding:7px 14px}
+.ej .resp{display:none;font-size:.94rem;background:var(--lima-soft);border-left:4px solid var(--lima);
+  border-radius:11px;padding:11px 13px}
+.ej.abierto .resp{display:block}
+.chk{display:flex;flex-direction:column;gap:9px}
+.chk label{display:flex;gap:11px;align-items:flex-start;font-size:.96rem;cursor:pointer}
+.chk input{margin-top:3px;width:19px;height:19px;accent-color:var(--violet);flex:0 0 auto}
+.cal{display:flex;flex-direction:column;gap:8px}
+.cal .dia{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;
+  border-bottom:1px solid var(--line);padding-bottom:8px}
+.cal .fecha{font-family:var(--mono);font-size:.84rem;color:var(--violet);font-weight:700;white-space:nowrap}
+.fuentes{font-size:.9rem;color:var(--soft)}
+.fuentes li{line-height:1.45}
+.cta{display:inline-block;text-decoration:none;font-weight:700;background:var(--violet);color:#fff;
+  border-radius:14px;padding:14px 22px;text-align:center}
+.pill{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;background:var(--violet-soft);color:var(--violet)}
+
+.chk>label{display:flex;gap:11px;align-items:center;font-size:.96rem;cursor:pointer;
+  background:var(--violet-soft);border-radius:13px;padding:12px 15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <span class="hand">Para Emilia 💜</span>
+  <a class="back" href="index.html">← Todas las materias</a>
+</div>
+<div>
+  <span class="pill">📜 Español · segundo periodo</span>
+  <h1 style="margin-top:10px">Tu plan de estudio</h1>
+</div>
+<p class="lead">6 sesiones armadas con las fotos de tu cuaderno que mandaste el 8 de diciembre. No van en el orden en que te dieron los temas, sino en el orden en que una te sirve para entender la siguiente. Al final de todo están las fuentes citadas, como te pide la profe.</p>
+
+<div class="countdown">
+  <label for="fecha">¿Qué día es el examen?</label>
+  <input type="date" id="fecha">
+  <div class="cd-big" id="cdBig">Pon la fecha y te reparto las sesiones día por día.</div>
+  <div class="cd-sub" id="cdSub"></div>
+</div>
+
+<div class="card">
+  <h2>Cómo vas</h2>
+  <div class="bar"><i id="barra"></i></div>
+  <p id="progreso" style="font-size:.95rem;color:var(--soft)">0 de 6 sesiones estudiadas.</p>
+</div>
+
+<div class="card" id="calendario" style="display:none">
+  <h2>Tu calendario</h2>
+  <div class="cal" id="calBody"></div>
+</div>
+
+<div class="card">
+  <h2>Lo que entra</h2>
+  <div class="tabla-wrap"><table><tr><th>Fecha del cuaderno</th><th>Tema</th></tr><tr><td style='white-space:nowrap'><b>11-nov</b></td><td>Vocabulario literario: sinestesia, esteticismo, verso, métrica, metáfora, evocación, armonía, esplendor, exquisito, sublime</td></tr><tr><td style='white-space:nowrap'><b>17-nov</b></td><td>Vocabulario poético: ornamento, delicadeza, perfección, nostalgia, anhelo, añoranza, angustia, serenidad, nácar, céfiro</td></tr><tr><td style='white-space:nowrap'><b>18-nov</b></td><td>El modernismo: qué fue, parnasianismo y simbolismo</td></tr><tr><td style='white-space:nowrap'><b>18-nov</b></td><td>El modernismo en Colombia: José Asunción Silva, Guillermo Valencia y Porfirio Barba Jacob</td></tr><tr><td style='white-space:nowrap'><b>18-nov</b></td><td>Características de la poesía modernista</td></tr><tr><td style='white-space:nowrap'><b>27-nov</b></td><td>Oraciones transitivas e intransitivas: el complemento directo</td></tr><tr><td style='white-space:nowrap'><b>2-dic</b></td><td>Cuadro comparativo y análisis de oraciones</td></tr></table></div>
+</div>
+
+<div class="card">
+  <h2>🔴 Lo que tienes mal en el cuaderno</h2>
+  <p style="font-size:.95rem;color:var(--soft)">Esto no son errores de manual: están escritos en tus propias hojas. Arranca por acá, porque es lo único que estudiando el cuaderno tal cual no vas a corregir.</p>
+  <div class='fix'><h4>🔴 Corrección 1</h4><div class='mal'>«Metáfora: tropo que consiste en usar palabras con un sentido distinto del propio, en virtud de una comparación <u>táctica</u>.»</div><p class='bien'>Es comparación <b>tácita</b>, no «táctica». <b>Tácito</b> significa <i>callado, que no se dice pero se entiende</i>. Esa es justamente la gracia de la metáfora: la comparación está ahí sin decirse. «Táctica» es otra palabra completamente distinta (una estrategia).</p><p style='font-size:.9rem;color:var(--soft)'>Comparación: «tus ojos <u>son como</u> dos luceros» (se dice). Metáfora: «tus ojos, dos luceros» (se calla, es tácita). Si la profe pregunta la diferencia entre símil y metáfora, la respuesta es esa palabra.</p></div><div class='fix'><h4>🔴 Corrección 2</h4><div class='mal'>«Anhelo: deseo intenso de <u>descifrar</u> algo.»</div><p class='bien'><b>Anhelo = deseo intenso de conseguir o alcanzar algo.</b> «Descifrar» no tiene nada que ver; eso es resolver un enigma. Lo más probable es que se copió mal de «alcanzar».</p><p style='font-size:.9rem;color:var(--soft)'>Se nota rápido si la pruebas en una frase: «anhelo descifrar una casa propia» no suena a nada. «Anhelo alcanzar una casa propia», sí.</p></div><div class='fix'><h4>🔴 Corrección 3</h4><div class='mal'>«Camila cocino en la cocina de su madre» · «mi papá arreglo el automovil»</div><p class='bien'>Faltan tildes y <b>esas tildes cambian el tiempo del verbo</b>: <b>cocinó</b> y <b>arregló</b> (pretérito, ya pasó) frente a <i>cocino</i> y <i>arreglo</i> (presente, yo). Y es <b>automóvil</b>, palabra esdrújula.</p><p style='font-size:.9rem;color:var(--soft)'>En un ejercicio de análisis sintáctico esto pesa doble: si escribes «cocino», el sujeto deja de ser Camila y pasa a ser «yo». El análisis entero se cae.</p></div><div class='fix'><h4>Corrección 4</h4><div class='mal'>«Añoranza: soledad como <u>mentancolía</u> que se siente por una ausencia.»</div><p class='bien'><b>melancolía</b>. Y la definición está algo enredada: <b>añoranza es la pena o tristeza por la ausencia o la pérdida de algo o alguien querido</b>. La soledad es otra cosa.</p></div><div class='fix'><h4>Corrección 5</h4><div class='mal'>«Esplendor = brillo, grandeza y <u>magnificiencia</u>» · «Sublime = … de gran valor moral, <u>intaectual</u>» · «Sinestesia: unión de sensaciones de diferentes <u>sentidas</u>» · «Perfección: … alto grado de <u>excelenaa</u>»</div><p class='bien'><b>magnificencia · intelectual · sentidos · excelencia</b>.</p><p style='font-size:.9rem;color:var(--soft)'>Son cuatro palabras del vocabulario que entra al examen. Si las escribes mal en la definición, pierdes el punto aunque sepas el concepto.</p></div><div class='fix'><h4>Corrección 6</h4><div class='mal'>«fue un movimiento literario que surgió en hispanoamérica … y se desarrolló <u>durante durante</u> las primeras décadas del siglo XX»</div><p class='bien'>Un <b>durante</b> sobra, y <b>Hispanoamérica</b> va con mayúscula.</p></div><div class='fix'><h4>Corrección 7</h4><div class='mal'>«jase Asuncion silva», «6uillermo valencia», «Porfirio Barba jacob»</div><p class='bien'><b>José Asunción Silva · Guillermo Valencia · Porfirio Barba Jacob.</b> Nombres y apellidos, todos con mayúscula inicial y con sus tildes.</p></div><div class='fix'><h4>Corrección 8</h4><div class='mal'>«Céfiro: viento suave apacible.»</div><p class='bien'>Está bien, pero le falta el dato que la hace específica: el céfiro es el <b>viento suave y apacible que viene del oeste</b> (del poniente). En la poesía modernista aparece porque suena delicado y clásico.</p></div>
+  <p style="font-size:.9rem;color:var(--soft)"><b>Importante:</b> si la profe explicó algo distinto en clase, en el examen contesta lo que ella enseñó y esto guárdalo aparte. No es para discutirle en una hoja calificada.</p>
+</div>
+
+<h2>Las 6 sesiones</h2>
+<details class="ses" id="ses1">
+  <summary><span class="num">1</span><span><span class="stit">Vocabulario literario</span><br><span class="ssub">Cuaderno del 11 de noviembre</span></span></summary>
+  <div class="cuerpo">
+    <div class="tabla-wrap"><table>
+<tr><th>Palabra</th><th>Qué significa</th></tr>
+<tr><td><b>Sinestesia</b></td><td>Unión de sensaciones de diferentes <b>sentidos</b>. Ej.: «un color chillón», «una voz dulce».</td></tr>
+<tr><td><b>Esteticismo</b></td><td>Valoración de la belleza y la expresión artística por encima de todo.</td></tr>
+<tr><td><b>Verso</b></td><td>Cada línea de un poema.</td></tr>
+<tr><td><b>Métrica</b></td><td>Ciencia que trata del ritmo, la estructura y la combinación de los versos.</td></tr>
+<tr><td><b>Metáfora</b></td><td>Tropo que consiste en usar palabras con un sentido distinto del propio, en virtud de una comparación <b>tácita</b>.</td></tr>
+<tr><td><b>Evocación</b></td><td>Traer algo a la memoria o a la imaginación.</td></tr>
+<tr><td><b>Armonía</b></td><td>Unión y combinación de sonidos simultáneos y diferentes, pero acordes.</td></tr>
+<tr><td><b>Esplendor</b></td><td>Brillo, grandeza y <b>magnificencia</b>.</td></tr>
+<tr><td><b>Exquisito</b></td><td>De gusto refinado, o de trato delicado.</td></tr>
+<tr><td><b>Sublime</b></td><td>Excelso, eminente, de gran valor moral o <b>intelectual</b>.</td></tr>
+</table></div>
+    <div class="box truco"><h4>🔑 El truco</h4><p><b>Sinestesia</b> se reconoce porque mezcla dos sentidos que no van juntos: oír un color, ver un sonido, saborear un silencio. Si en el examen te dan «un grito amarillo», es sinestesia.</p></div>
+    <div class="box ojo"><h4>⚠️ Ojo acá</h4><p>🔴 En «metáfora» tu cuaderno dice comparación <b>táctica</b>. Es <b>tácita</b> (callada). Y revisa cuatro palabras mal escritas: magnificencia, intelectual, sentidos y excelencia.</p></div>
+    <h4 style="margin-top:4px">Ponte a prueba</h4>
+    <div class='ej' id='ej1_0'><p class='preg'>¿Qué diferencia hay entre una comparación (símil) y una metáfora?</p><button type='button' onclick="document.getElementById('ej1_0').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>En la comparación el nexo se dice: «tus ojos son como dos luceros». En la metáfora la comparación es tácita, o sea callada: «tus ojos, dos luceros».</div></div><div class='ej' id='ej1_1'><p class='preg'>«El dulce sonido del violín.» ¿Qué figura es y por qué?</p><button type='button' onclick="document.getElementById('ej1_1').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Sinestesia: mezcla el gusto (dulce) con el oído (sonido), dos sentidos diferentes.</div></div><div class='ej' id='ej1_2'><p class='preg'>Define métrica con tus palabras.</p><button type='button' onclick="document.getElementById('ej1_2').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Es la ciencia que estudia el ritmo, la estructura y la combinación de los versos de un poema.</div></div><div class='ej' id='ej1_3'><p class='preg'>¿Qué significa «evocación»?</p><button type='button' onclick="document.getElementById('ej1_3').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Traer algo a la memoria o a la imaginación.</div></div>
+    <label class="chk" style="margin-top:6px"><label><input type="checkbox" class="hecha" data-ses="1"> <b>Ya estudié esta sesión</b></label></label>
+  </div>
+</details><details class="ses" id="ses2">
+  <summary><span class="num">2</span><span><span class="stit">Vocabulario poético</span><br><span class="ssub">Cuaderno del 17 de noviembre</span></span></summary>
+  <div class="cuerpo">
+    <div class="tabla-wrap"><table>
+<tr><th>Palabra</th><th>Qué significa</th></tr>
+<tr><td><b>Ornamento</b></td><td>Adorno.</td></tr>
+<tr><td><b>Delicadeza</b></td><td>Cualidad de sutil y delicado.</td></tr>
+<tr><td><b>Perfección</b></td><td>Cualidad de aquello que alcanzó un alto grado de <b>excelencia</b>.</td></tr>
+<tr><td><b>Nostalgia</b></td><td>Tristeza con que una persona recuerda épocas o personas del pasado.</td></tr>
+<tr><td><b>Anhelo</b></td><td>Deseo intenso de <b>conseguir o alcanzar</b> algo.</td></tr>
+<tr><td><b>Añoranza</b></td><td>Pena o <b>melancolía</b> que se siente por la ausencia o la pérdida de algo querido.</td></tr>
+<tr><td><b>Angustia</b></td><td>Sensación de preocupación.</td></tr>
+<tr><td><b>Serenidad</b></td><td>Estado de tranquilidad y calma.</td></tr>
+<tr><td><b>Nácar</b></td><td>Sustancia brillante que recubre el interior de algunas conchas.</td></tr>
+<tr><td><b>Céfiro</b></td><td>Viento suave y apacible, el que viene del <b>oeste</b>.</td></tr>
+</table></div>
+<p>No es una lista suelta: son las palabras con las que está escrita la poesía modernista. <b>Nácar</b> y <b>céfiro</b> aparecen por lo exótico y refinado; <b>nostalgia</b>, <b>añoranza</b> y <b>angustia</b>, porque son los sentimientos que el modernismo expresa.</p>
+    <div class="box truco"><h4>🔑 El truco</h4><p>Agrúpalas en tres bloques y las memorizas más rápido: <b>belleza</b> (ornamento, delicadeza, perfección, esplendor, nácar), <b>sentimientos</b> (nostalgia, anhelo, añoranza, angustia, serenidad) y <b>naturaleza</b> (céfiro).</p></div>
+    <div class="box ojo"><h4>⚠️ Ojo acá</h4><p>🔴 <b>Anhelo</b> es desear conseguir algo, NO «descifrar» algo. Y <b>añoranza</b> es la pena por una ausencia, no «soledad».</p></div>
+    <h4 style="margin-top:4px">Ponte a prueba</h4>
+    <div class='ej' id='ej2_0'><p class='preg'>Diferencia nostalgia de añoranza.</p><button type='button' onclick="document.getElementById('ej2_0').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Nostalgia es la tristeza al recordar épocas o personas del pasado. Añoranza es la pena por la ausencia o la pérdida concreta de algo o alguien querido. Son muy cercanas: la añoranza apunta a lo que falta, la nostalgia a lo que fue.</div></div><div class='ej' id='ej2_1'><p class='preg'>¿Qué es el nácar y por qué aparece tanto en la poesía modernista?</p><button type='button' onclick="document.getElementById('ej2_1').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Es la sustancia brillante que recubre el interior de algunas conchas. Aparece porque el modernismo busca objetos preciosos, refinados y llenos de brillo.</div></div><div class='ej' id='ej2_2'><p class='preg'>Completa: anhelo es el deseo intenso de ______ algo.</p><button type='button' onclick="document.getElementById('ej2_2').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>…de conseguir o alcanzar algo. (Tu cuaderno dice «descifrar» y está mal.)</div></div><div class='ej' id='ej2_3'><p class='preg'>¿De qué punto cardinal sopla el céfiro?</p><button type='button' onclick="document.getElementById('ej2_3').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Del oeste (el poniente). Es un viento suave y apacible.</div></div>
+    <label class="chk" style="margin-top:6px"><label><input type="checkbox" class="hecha" data-ses="2"> <b>Ya estudié esta sesión</b></label></label>
+  </div>
+</details><details class="ses" id="ses3">
+  <summary><span class="num">3</span><span><span class="stit">El modernismo: qué fue</span><br><span class="ssub">Cuaderno del 18 de noviembre · primera parte</span></span></summary>
+  <div class="cuerpo">
+    <p>El modernismo fue un <b>movimiento literario</b> que surgió en <b>Hispanoamérica a finales del siglo XIX</b> y se desarrolló durante las <b>primeras décadas del siglo XX</b>. Representó una <b>renovación de la literatura en lengua española</b>, especialmente de la poesía.</p>
+<p>Los escritores modernistas buscaron <b>transformar el lenguaje literario</b> mediante:</p>
+<ul>
+<li>expresiones elegantes,</li>
+<li>imágenes sensoriales,</li>
+<li>y una especial preocupación por la <b>belleza</b>.</li>
+</ul>
+<p>Recibió dos influencias francesas, y hay que saber distinguirlas:</p>
+<div class="tabla-wrap"><table>
+<tr><th>Influencia</th><th>Qué defendía</th></tr>
+<tr><td><b>Parnasianismo</b></td><td>El <b>arte y la perfección formal</b>: el poema como una pieza trabajada con precisión, «el arte por el arte».</td></tr>
+<tr><td><b>Simbolismo</b></td><td>El uso de <b>imágenes y símbolos</b> para expresar sentimientos e ideas, en vez de decirlas directamente.</td></tr>
+</table></div>
+    <div class="box truco"><h4>🔑 El truco</h4><p>Para no confundir las dos influencias: <b>parnasianismo = la forma</b> (cómo está hecho el poema, perfecto como una escultura). <b>Simbolismo = el fondo sugerido</b> (lo que el poema insinúa con símbolos sin decirlo).</p></div>
+    <div class="box ojo"><h4>⚠️ Ojo acá</h4><p>El siglo cambia según qué preguntes: <b>surgió</b> a finales del siglo <b>XIX</b>, <b>se desarrolló</b> en las primeras décadas del <b>XX</b>. No los mezcles. Y «Hispanoamérica» va con mayúscula.</p></div>
+    <h4 style="margin-top:4px">Ponte a prueba</h4>
+    <div class='ej' id='ej3_0'><p class='preg'>¿Dónde y cuándo surgió el modernismo?</p><button type='button' onclick="document.getElementById('ej3_0').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>En Hispanoamérica, a finales del siglo XIX. Se desarrolló durante las primeras décadas del siglo XX.</div></div><div class='ej' id='ej3_1'><p class='preg'>¿Qué buscaron transformar los escritores modernistas y con qué tres recursos?</p><button type='button' onclick="document.getElementById('ej3_1').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>El lenguaje literario, mediante expresiones elegantes, imágenes sensoriales y una especial preocupación por la belleza.</div></div><div class='ej' id='ej3_2'><p class='preg'>¿Qué defendía el parnasianismo?</p><button type='button' onclick="document.getElementById('ej3_2').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>El arte y la perfección formal.</div></div><div class='ej' id='ej3_3'><p class='preg'>¿Y el simbolismo?</p><button type='button' onclick="document.getElementById('ej3_3').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>El uso de imágenes y símbolos para expresar sentimientos e ideas.</div></div>
+    <label class="chk" style="margin-top:6px"><label><input type="checkbox" class="hecha" data-ses="3"> <b>Ya estudié esta sesión</b></label></label>
+  </div>
+</details><details class="ses" id="ses4">
+  <summary><span class="num">4</span><span><span class="stit">El modernismo en Colombia y sus autores</span><br><span class="ssub">Cuaderno del 18 de noviembre · segunda parte</span></span></summary>
+  <div class="cuerpo">
+    <p>En Colombia el modernismo se desarrolló principalmente <b>entre finales del siglo XIX y comienzos del XX</b>. Los escritores colombianos incorporaron la renovación estética del movimiento, explorando la <b>sensibilidad, la belleza, la musicalidad y la expresión de los sentimientos</b>.</p>
+<p>Su principal representante fue <b>José Asunción Silva</b>, reconocido por su innovación en la poesía, el manejo del <b>ritmo</b> y la expresión de la <b>nostalgia, la melancolía y el paso del tiempo</b>.</p>
+<p>Otros escritores relacionados con el modernismo colombiano: <b>Guillermo Valencia</b> y <b>Porfirio Barba Jacob</b>.</p>
+<p><b>Las tres obras que hay que saber, con su autor:</b></p>
+<div class="tabla-wrap"><table>
+<tr><th>Obra</th><th>Autor</th></tr>
+<tr><td><i>Nocturno III</i></td><td>José Asunción Silva</td></tr>
+<tr><td><i>Ritos</i></td><td>Guillermo Valencia</td></tr>
+<tr><td><i>Canción de la vida profunda</i></td><td>Porfirio Barba Jacob</td></tr>
+</table></div>
+    <div class="box truco"><h4>🔑 El truco</h4><p>La pregunta de examen casi siempre es «une la obra con su autor». Repásala así: <b>Nocturno → Silva</b> (el nocturno es de noche, y Silva es el de la melancolía). <b>Ritos → Valencia</b>. <b>Vida profunda → Barba Jacob</b>.</p></div>
+    <div class="box ojo"><h4>⚠️ Ojo acá</h4><p>Los tres nombres completos, bien escritos y con mayúsculas: <b>José Asunción Silva</b> (con tilde en José y en Asunción), <b>Guillermo Valencia</b>, <b>Porfirio Barba Jacob</b>.</p></div>
+    <h4 style="margin-top:4px">Ponte a prueba</h4>
+    <div class='ej' id='ej4_0'><p class='preg'>¿Quién fue el principal representante del modernismo en Colombia y por qué?</p><button type='button' onclick="document.getElementById('ej4_0').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>José Asunción Silva, reconocido por su innovación en la poesía, el manejo del ritmo y la expresión de la nostalgia, la melancolía y el paso del tiempo.</div></div><div class='ej' id='ej4_1'><p class='preg'>¿Quién escribió «Nocturno III»?</p><button type='button' onclick="document.getElementById('ej4_1').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>José Asunción Silva.</div></div><div class='ej' id='ej4_2'><p class='preg'>¿De quién es «Canción de la vida profunda»?</p><button type='button' onclick="document.getElementById('ej4_2').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>De Porfirio Barba Jacob.</div></div><div class='ej' id='ej4_3'><p class='preg'>¿De quién es «Ritos»?</p><button type='button' onclick="document.getElementById('ej4_3').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>De Guillermo Valencia.</div></div><div class='ej' id='ej4_4'><p class='preg'>¿Qué exploraron los escritores colombianos al incorporar la renovación estética modernista?</p><button type='button' onclick="document.getElementById('ej4_4').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>La sensibilidad, la belleza, la musicalidad y la expresión de los sentimientos.</div></div>
+    <label class="chk" style="margin-top:6px"><label><input type="checkbox" class="hecha" data-ses="4"> <b>Ya estudié esta sesión</b></label></label>
+  </div>
+</details><details class="ses" id="ses5">
+  <summary><span class="num">5</span><span><span class="stit">Las características de la poesía modernista</span><br><span class="ssub">Cuaderno del 18 de noviembre · tercera parte</span></span></summary>
+  <div class="cuerpo">
+    <p>Son seis y hay que sabérselas con su ejemplo, porque la pregunta suele ser «identifica qué característica hay en estos versos».</p>
+<ol>
+<li><b>Búsqueda de la belleza</b> — los poetas buscan crear imágenes hermosas y elegantes mediante el lenguaje.</li>
+<li><b>Musicalidad</b> — utilizan ritmos, rimas y sonidos que producen armonía al leer los poemas.</li>
+<li><b>Exaltación de la naturaleza</b> — aparecen jardines, flores, fuentes, paisajes, aves y elementos naturales.</li>
+<li><b>Expresión de sentimientos</b> — se manifiestan emociones como la nostalgia, el amor, la tristeza y la soledad.</li>
+<li><b>Ambientes exóticos y refinados</b> — se representan palacios, princesas, cisnes, objetos preciosos y lugares lejanos.</li>
+<li><b>Lenguaje refinado</b> — se utilizan palabras cultas, metáforas, comparaciones y otras figuras literarias.</li>
+</ol>
+    <div class="box truco"><h4>🔑 El truco</h4><p>Para memorizarlas rápido quédate con una palabra de cada una: <b>belleza · música · naturaleza · sentimientos · exótico · lenguaje culto</b>. Seis palabras, seis características.</p></div>
+    <div class="box ojo"><h4>⚠️ Ojo acá</h4><p>Las dos que más se confunden son la <b>1</b> y la <b>6</b>. La primera habla de <b>qué</b> se busca (imágenes hermosas); la sexta, de <b>con qué</b> se logra (palabras cultas y figuras literarias).</p></div>
+    <h4 style="margin-top:4px">Ponte a prueba</h4>
+    <div class='ej' id='ej5_0'><p class='preg'>«El cisne blanco cruza el jardín del palacio.» ¿Qué dos características modernistas hay ahí?</p><button type='button' onclick="document.getElementById('ej5_0').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Exaltación de la naturaleza (el jardín, el ave) y ambientes exóticos y refinados (el cisne, el palacio).</div></div><div class='ej' id='ej5_1'><p class='preg'>¿Qué característica se logra con los ritmos, las rimas y los sonidos?</p><button type='button' onclick="document.getElementById('ej5_1').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>La musicalidad: producen armonía al leer los poemas.</div></div><div class='ej' id='ej5_2'><p class='preg'>Nombra las seis características de la poesía modernista.</p><button type='button' onclick="document.getElementById('ej5_2').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Búsqueda de la belleza, musicalidad, exaltación de la naturaleza, expresión de sentimientos, ambientes exóticos y refinados, y lenguaje refinado.</div></div><div class='ej' id='ej5_3'><p class='preg'>¿Qué emociones se manifiestan sobre todo en la poesía modernista?</p><button type='button' onclick="document.getElementById('ej5_3').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>La nostalgia, el amor, la tristeza y la soledad.</div></div>
+    <label class="chk" style="margin-top:6px"><label><input type="checkbox" class="hecha" data-ses="5"> <b>Ya estudié esta sesión</b></label></label>
+  </div>
+</details><details class="ses" id="ses6">
+  <summary><span class="num">6</span><span><span class="stit">Oraciones transitivas e intransitivas</span><br><span class="ssub">Cuaderno del 27 de noviembre y el 2 de diciembre</span></span></summary>
+  <div class="cuerpo">
+    <div class="tabla-wrap"><table>
+<tr><th>Transitivas</th><th>Intransitivas</th></tr>
+<tr><td>Tienen un verbo que <b>admite complemento directo (CD)</b>.<br>La acción puede recaer sobre una persona u objeto.<br><i>Ej.: Ana escribió una canción.</i> → CD = una canción</td>
+<td>Presentan un verbo que <b>no requiere CD</b>.<br>La acción no necesita recaer sobre un complemento directo.<br><i>Ej.: Ana sonrió.</i> → no tiene CD</td></tr>
+</table></div>
+<p>El <b>complemento directo</b> es el elemento que recibe directamente la acción expresada por el verbo. Responde a las preguntas <b>¿qué?</b> y, cuando se refiere a una persona, <b>¿a quién?</b></p>
+<p><i>Camila compró unos zapatos.</i> → Sujeto: Camila · Verbo: compró · <b>¿Qué compró Camila?</b> Unos zapatos → CD = unos zapatos.</p>
+<p>Las intransitivas <b>sí pueden tener otros complementos</b>, los circunstanciales, que indican <b>lugar, tiempo, modo o compañía</b>:</p>
+<ul>
+<li><i>Los niños jugaron <u>en el parque</u>.</i> → complemento circunstancial de <b>lugar</b></li>
+<li><i>Los pájaros vuelan <u>libremente</u>.</i> → complemento circunstancial de <b>modo</b></li>
+</ul>
+<p><b>Las cinco oraciones que analizaste el 2 de diciembre:</b></p>
+<div class="tabla-wrap"><table>
+<tr><th>Oración</th><th>Tipo</th><th>Por qué</th></tr>
+<tr><td>Sofía preparó una deliciosa torta</td><td><b>Transitiva</b></td><td>CD = una deliciosa torta (¿qué preparó?)</td></tr>
+<tr><td>Los estudiantes caminaron por el sendero</td><td><b>Intransitiva</b></td><td>«por el sendero» es circunstancial de lugar, no CD</td></tr>
+<tr><td>Mi papá arregló el automóvil</td><td><b>Transitiva</b></td><td>CD = el automóvil</td></tr>
+<tr><td>Daniel escribió un poema</td><td><b>Transitiva</b></td><td>CD = un poema</td></tr>
+<tr><td>Camila cocinó en la cocina de su madre</td><td><b>Intransitiva</b></td><td>«en la cocina de su madre» es circunstancial de lugar</td></tr>
+</table></div>
+    <div class="box truco"><h4>🔑 El truco</h4><p><b>La prueba del lo/la/los/las.</b> Si puedes reemplazar el complemento por <i>lo, la, los</i> o <i>las</i> y la frase sigue teniendo sentido, es CD y la oración es transitiva.<br>«Sofía preparó una torta» → «Sofía <b>la</b> preparó» ✅ transitiva.<br>«Camila cocinó en la cocina» → «Camila <b>la</b> cocinó»… no significa lo mismo ❌ intransitiva.</p></div>
+    <div class="box ojo"><h4>⚠️ Ojo acá</h4><p>🔴 Escribe los verbos <b>con tilde</b>: <b>cocinó, arregló, preparó, escribió</b>. Sin tilde cambian a presente y en primera persona («yo cocino»), y entonces el sujeto que marcaste deja de cuadrar y se te cae el análisis entero. Y es <b>automóvil</b>.</p></div>
+    <h4 style="margin-top:4px">Ponte a prueba</h4>
+    <div class='ej' id='ej6_0'><p class='preg'>Analiza: «Los niños rompieron la ventana». ¿Transitiva o intransitiva? ¿Cuál es el CD?</p><button type='button' onclick="document.getElementById('ej6_0').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Transitiva. ¿Qué rompieron? La ventana → CD = la ventana. Prueba: «los niños la rompieron». ✅</div></div><div class='ej' id='ej6_1'><p class='preg'>Analiza: «Mi hermano llegó tarde». ¿Transitiva o intransitiva?</p><button type='button' onclick="document.getElementById('ej6_1').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Intransitiva. «Tarde» es un complemento circunstancial de tiempo, no un CD. No puedes decir «mi hermano lo llegó».</div></div><div class='ej' id='ej6_2'><p class='preg'>Analiza: «Emilia visitó a su abuela». ¿Hay CD? ¿Cómo se pregunta?</p><button type='button' onclick="document.getElementById('ej6_2').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Sí: es transitiva. Como el complemento es una persona, se pregunta «¿a quién visitó?» → a su abuela. CD = a su abuela.</div></div><div class='ej' id='ej6_3'><p class='preg'>¿Qué tipos de complemento circunstancial menciona tu cuaderno?</p><button type='button' onclick="document.getElementById('ej6_3').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>De lugar, de tiempo, de modo y de compañía.</div></div><div class='ej' id='ej6_4'><p class='preg'>«Los pájaros vuelan libremente.» Marca sujeto, verbo y complemento.</p><button type='button' onclick="document.getElementById('ej6_4').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Sujeto: los pájaros. Verbo: vuelan. Complemento circunstancial de modo: libremente. Es intransitiva.</div></div><div class='ej' id='ej6_5'><p class='preg'>¿Por qué «Camila cocinó en la cocina de su madre» es intransitiva si parece larga?</p><button type='button' onclick="document.getElementById('ej6_5').classList.toggle('abierto')">Ver la respuesta</button><div class='resp'>Porque la longitud no importa: lo que importa es si hay CD. «En la cocina de su madre» dice dónde, no qué; es circunstancial de lugar. El verbo cocinar ahí no lleva CD.</div></div>
+    <label class="chk" style="margin-top:6px"><label><input type="checkbox" class="hecha" data-ses="6"> <b>Ya estudié esta sesión</b></label></label>
+  </div>
+</details>
+
+<div class="card">
+  <h2>🌙 La noche antes</h2>
+  <div class="chk" id="checklist">
+    <label><input type="checkbox" class="ck" data-k="1"> Leí las correcciones del cuaderno otra vez (son las que más se preguntan).</label>
+    <label><input type="checkbox" class="ck" data-k="2"> Hice el simulador completo al menos una vez.</label>
+    <label><input type="checkbox" class="ck" data-k="3"> Repasé solo las sesiones donde fallé.</label>
+    <label><input type="checkbox" class="ck" data-k="4"> Dejé lista la maleta, el lápiz y el borrador.</label>
+    <label><input type="checkbox" class="ck" data-k="5"> Me acuesto temprano. Trasnochar no sirve, está probado.</label>
+  </div>
+</div>
+
+<div class="card" style="align-items:flex-start">
+  <h2>¿Lista?</h2>
+  <p style="font-size:.97rem">El simulador tiene 20 preguntas, reloj de 30 minutos, se califica solo y al final te explica cada respuesta y te dice qué sesión repasar.</p>
+  <a class="cta" href="simulador-espanol2.html">Presentar el simulador →</a>
+</div>
+
+<div class="card">
+  <h2>📚 De dónde salió esto</h2>
+  <p style="font-size:.95rem;color:var(--soft)">La profe te pide citar, así que acá está todo lo que se consultó:</p>
+  <ol class="fuentes"><li>Tu cuaderno de Español, 2.º periodo (11, 17, 18 y 27 de noviembre y 2 de diciembre de 2026). <b>Fuente principal.</b></li><li>Real Academia Española, <i>Diccionario de la lengua española</i> (23.ª ed.): entradas <i>tácito</i>, <i>anhelo</i>, <i>añoranza</i>, <i>céfiro</i>, <i>magnificencia</i>, <i>sinestesia</i>.</li><li>Real Academia Española y ASALE, <i>Nueva gramática de la lengua española</i>: complemento directo y verbos transitivos e intransitivos.</li><li>Banco de la República — Banrepcultural, «El modernismo en Colombia» y la ficha de José Asunción Silva.</li><li>Biblioteca Virtual Miguel de Cervantes, portal del Modernismo hispanoamericano (parnasianismo y simbolismo).</li></ol>
+</div>
+<script>
+const N=6, K="espanol2";
+const g=k=>{try{return JSON.parse(localStorage.getItem(K+"_"+k))}catch(e){return null}};
+const s=(k,v)=>{try{localStorage.setItem(K+"_"+k,JSON.stringify(v))}catch(e){}};
+
+const hechas=new Set(g("ses")||[]);
+document.querySelectorAll(".hecha").forEach(c=>{
+  const i=+c.dataset.ses;
+  c.checked=hechas.has(i);
+  c.addEventListener("change",()=>{
+    c.checked?hechas.add(i):hechas.delete(i);
+    s("ses",[...hechas]); pintar(); repartir();
+  });
+});
+function pintar(){
+  const n=hechas.size;
+  document.getElementById("barra").style.width=(n/N*100)+"%";
+  document.getElementById("progreso").textContent=
+    n===N?"¡Las "+N+" sesiones estudiadas! 🎉":n+" de "+N+" sesiones estudiadas.";
+}
+pintar();
+
+const chk=new Set(g("chk")||[]);
+document.querySelectorAll(".ck").forEach(c=>{
+  const k=c.dataset.k; c.checked=chk.has(k);
+  c.addEventListener("change",()=>{c.checked?chk.add(k):chk.delete(k); s("chk",[...chk]);});
+});
+
+const inp=document.getElementById("fecha");
+const gf=g("fecha"); if(gf) inp.value=gf;
+inp.addEventListener("change",()=>{s("fecha",inp.value); repartir();});
+
+const TITULOS=["Vocabulario literario","Vocabulario po\u00e9tico","El modernismo: qu\u00e9 fue","El modernismo en Colombia y sus autores","Las caracter\u00edsticas de la poes\u00eda modernista","Oraciones transitivas e intransitivas"];
+function hoy0(){const h=new Date();h.setHours(0,0,0,0);return h}
+function repartir(){
+  const big=document.getElementById("cdBig"), sub=document.getElementById("cdSub"),
+        cal=document.getElementById("calendario"), body=document.getElementById("calBody");
+  if(!inp.value){big.textContent="Pon la fecha y te reparto las sesiones día por día.";sub.textContent="";cal.style.display="none";return}
+  const p=inp.value.split("-").map(Number), ex=new Date(p[0],p[1]-1,p[2]);
+  const dias=Math.round((ex-hoy0())/86400000);
+  big.textContent = dias>1?"Faltan "+dias+" días":dias===1?"Es mañana":dias===0?"¡Es hoy!":"Ya pasó";
+  const pend=[]; for(let i=1;i<=N;i++) if(!hechas.has(i)) pend.push(i);
+  sub.textContent = pend.length===0?"Y ya estudiaste todo. Solo repasa las correcciones.":
+    "Te quedan "+pend.length+(pend.length===1?" sesión":" sesiones")+" por estudiar.";
+  if(dias<0||pend.length===0){cal.style.display="none";return}
+  const ndias=Math.max(dias,1), porDia=Math.ceil(pend.length/ndias);
+  const fmt=new Intl.DateTimeFormat("es-CO",{weekday:"short",day:"numeric",month:"short"});
+  body.innerHTML=""; let idx=0;
+  for(let dd=0; dd<ndias && idx<pend.length; dd++){
+    const f=new Date(hoy0()); f.setDate(f.getDate()+dd);
+    const hoyDia=pend.slice(idx,idx+porDia); idx+=porDia;
+    if(!hoyDia.length) break;
+    const row=document.createElement("div"); row.className="dia";
+    row.innerHTML='<span class="fecha">'+(dd===0?"HOY":fmt.format(f))+'</span><span>'+
+      hoyDia.map(i=>i+". "+TITULOS[i-1]).join(" · ")+'</span>';
+    body.appendChild(row);
+  }
+  const row=document.createElement("div"); row.className="dia";
+  row.innerHTML='<span class="fecha" style="color:var(--pink)">EXAMEN</span><span><b>'+fmt.format(ex)+'</b> — repaso rápido de las correcciones y listo.</span>';
+  body.appendChild(row);
+  cal.style.display="flex";
+}
+repartir();
+</script></div>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Español · 2.º periodo · Simulador</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Lexend:wght@400;500;600;700&family=Gochi+Hand&display=swap">
+<style>
+:root{
+  --paper:#F7F4FB;--sheet:#fff;--ink:#2A2140;--soft:#6B6283;--line:#E4DDF0;
+  --violet:#7B3FE4;--pink:#E8418A;--teal:#0F7C80;--mango:#E07A00;--lima:#4E8C1E;--rojo:#D32F4A;
+  --violet-soft:#F2EBFF;--pink-soft:#FFEDF5;--teal-soft:#E3F6F6;--mango-soft:#FFF2DE;--lima-soft:#EEF8E2;--rojo-soft:#FFEBEE;
+  --on:#fff;
+  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --body:"Lexend","Segoe UI",system-ui,sans-serif;
+  --hand:"Gochi Hand",cursive;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --paper:#16121F;--sheet:#211B2E;--ink:#F1ECFA;--soft:#B3A9C9;--line:#3A3150;
+  --violet:#A98BFF;--pink:#FF6FAE;--teal:#4FC9C9;--mango:#FFB454;--lima:#A8D96A;--rojo:#FF7585;
+  --violet-soft:#2C2342;--pink-soft:#36203A;--teal-soft:#15323A;--mango-soft:#3A2E1B;--lima-soft:#243318;--rojo-soft:#3A1E26;
+  --on:#16121F;color-scheme:dark;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55;
+  padding:26px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px));
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1{font-family:var(--display);font-size:clamp(2rem,7.5vw,3rem);margin:0;line-height:1.04;letter-spacing:-.02em}
+h2{font-family:var(--display);font-size:clamp(1.3rem,4.5vw,1.7rem);margin:0;line-height:1.15}
+h3{font-family:var(--display);font-size:1.08rem;margin:0}
+h4{margin:0;font-family:var(--display);font-size:.98rem}
+p{margin:0}
+a{color:var(--violet)}
+ul,ol{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:6px}
+.hand{font-family:var(--hand);font-size:1.35rem;color:var(--pink);line-height:1}
+.lead{font-size:1.05rem;color:var(--soft)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.back{text-decoration:none;font-weight:600;font-size:.92rem;color:var(--soft);
+  border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--sheet)}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:20px;padding:20px;
+  display:flex;flex-direction:column;gap:14px}
+.countdown{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;border:0;
+  border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.countdown label{font-size:.9rem;opacity:.92;font-weight:600}
+.countdown input[type=date]{font-family:var(--body);font-size:1rem;padding:10px 12px;border-radius:12px;
+  border:0;background:rgba(255,255,255,.95);color:#2A2140;width:100%;max-width:260px}
+.cd-big{font-family:var(--display);font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.1}
+.cd-sub{font-size:.95rem;opacity:.93}
+.bar{height:14px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--teal),var(--lima));transition:width .4s ease}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--soft);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fix{border-radius:16px;padding:15px 16px;background:var(--rojo-soft);border-left:5px solid var(--rojo);
+  display:flex;flex-direction:column;gap:7px}
+.fix .mal{font-family:var(--mono);font-size:.88rem;background:rgba(211,47,74,.12);padding:7px 10px;border-radius:9px}
+.fix .bien{font-size:.95rem}
+.fix .bien b{color:var(--lima)}
+.ses{background:var(--sheet);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.ses>summary{list-style:none;cursor:pointer;padding:17px 19px;display:flex;gap:13px;align-items:center}
+.ses>summary::-webkit-details-marker{display:none}
+.ses .num{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--display);font-size:1.05rem;background:var(--violet-soft);color:var(--violet)}
+.ses[open] .num{background:var(--violet);color:#fff}
+.ses .stit{font-family:var(--display);font-size:1.06rem;line-height:1.2}
+.ses .ssub{font-size:.85rem;color:var(--soft)}
+.ses .cuerpo{padding:0 19px 19px;display:flex;flex-direction:column;gap:14px}
+.box{border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.box.truco{background:var(--teal-soft);border-left:4px solid var(--teal)}
+.box.ojo{background:var(--mango-soft);border-left:4px solid var(--mango)}
+.box.truco h4{color:var(--teal)}
+.box.ojo h4{color:var(--mango)}
+.ej{border:1px dashed var(--line);border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:9px}
+.ej .preg{font-weight:600;font-size:.96rem}
+.ej button{align-self:flex-start;font-family:var(--body);font-weight:600;font-size:.88rem;cursor:pointer;
+  border:1px solid var(--line);background:var(--paper);color:var(--soft);border-radius:999px;padding:7px 14px}
+.ej .resp{display:none;font-size:.94rem;background:var(--lima-soft);border-left:4px solid var(--lima);
+  border-radius:11px;padding:11px 13px}
+.ej.abierto .resp{display:block}
+.chk{display:flex;flex-direction:column;gap:9px}
+.chk label{display:flex;gap:11px;align-items:flex-start;font-size:.96rem;cursor:pointer}
+.chk input{margin-top:3px;width:19px;height:19px;accent-color:var(--violet);flex:0 0 auto}
+.cal{display:flex;flex-direction:column;gap:8px}
+.cal .dia{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;
+  border-bottom:1px solid var(--line);padding-bottom:8px}
+.cal .fecha{font-family:var(--mono);font-size:.84rem;color:var(--violet);font-weight:700;white-space:nowrap}
+.fuentes{font-size:.9rem;color:var(--soft)}
+.fuentes li{line-height:1.45}
+.cta{display:inline-block;text-decoration:none;font-weight:700;background:var(--violet);color:#fff;
+  border-radius:14px;padding:14px 22px;text-align:center}
+.pill{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;background:var(--violet-soft);color:var(--violet)}
+
+.q{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.q .qn{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.q .qt{font-size:1.02rem;font-weight:600;line-height:1.4}
+.ops{display:flex;flex-direction:column;gap:9px}
+.op{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:13px;
+  padding:12px 14px;cursor:pointer;font-size:.97rem;background:var(--paper)}
+.op input{margin-top:3px;width:19px;height:19px;accent-color:var(--violet);flex:0 0 auto}
+.op.sel{border-color:var(--violet);background:var(--violet-soft)}
+.op.ok{border-color:var(--lima);background:var(--lima-soft)}
+.op.bad{border-color:var(--rojo);background:var(--rojo-soft)}
+.expl{display:none;font-size:.94rem;border-radius:12px;padding:12px 14px;
+  background:var(--teal-soft);border-left:4px solid var(--teal)}
+.revisado .expl{display:block}
+.hud{position:sticky;top:0;z-index:9;background:var(--sheet);border:1px solid var(--line);
+  border-radius:16px;padding:13px 17px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.hud .reloj{font-family:var(--mono);font-size:1.25rem;font-weight:700}
+.hud .reloj.poco{color:var(--rojo)}
+.hud .cuenta{font-size:.9rem;color:var(--soft)}
+.btn{font-family:var(--body);font-weight:700;font-size:1rem;cursor:pointer;border:0;border-radius:14px;
+  padding:15px 24px;background:var(--violet);color:#fff}
+.btn.sec{background:var(--sheet);color:var(--violet);border:2px solid var(--violet)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.acciones{display:flex;gap:12px;flex-wrap:wrap}
+.nota-final{border-radius:22px;padding:26px;color:#fff;display:flex;flex-direction:column;gap:10px;
+  background:linear-gradient(135deg,var(--violet),var(--pink))}
+.nota-final.pasa{background:linear-gradient(135deg,var(--teal),var(--lima))}
+.nota-final .big{font-family:var(--display);font-size:clamp(3rem,16vw,5rem);line-height:1}
+.repasar{display:flex;flex-direction:column;gap:9px}
+.rp{display:grid;grid-template-columns:auto 1fr;gap:11px;align-items:baseline;font-size:.95rem}
+.rp .rb{font-family:var(--mono);font-weight:700;color:var(--rojo);white-space:nowrap}
+#inicio,#prueba,#final{display:none}
+#inicio.on,#prueba.on,#final.on{display:flex;flex-direction:column;gap:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <span class="hand">Para Emilia 💜</span>
+  <a class="back" href="plan-espanol2.html">← Volver al plan</a>
+</div>
+
+<section id="inicio" class="on">
+  <div>
+    <span class="pill">📜 Español · segundo periodo</span>
+    <h1 style="margin-top:10px">Simulador del examen</h1>
+  </div>
+  <p class="lead"><b>20 preguntas</b> sacadas de un banco de 44, distintas cada vez. Tienes <b>30 minutos</b>. Se califica de 1,0 a 5,0 y pasa con <b>3,0</b>. Al final te explica cada respuesta y te dice exactamente qué sesión repasar.</p>
+  <div class="card">
+    <h3>Antes de empezar</h3>
+    <ul style="font-size:.96rem">
+      <li>Hazlo sin el cuaderno al lado. Si lo miras, el resultado no te sirve de nada.</li>
+      <li>Si no sabes una, contesta igual y sigue: el reloj corre.</li>
+      <li>Puedes repetirlo las veces que quieras; las preguntas cambian de orden.</li>
+    </ul>
+  </div>
+  <button class="btn" id="btnStart">Empezar el simulador</button>
+</section>
+
+<section id="prueba">
+  <div class="hud">
+    <span class="reloj" id="reloj">30:00</span>
+    <span class="cuenta" id="cuenta">0 de 20 contestadas</span>
+  </div>
+  <div id="preguntas" style="display:flex;flex-direction:column;gap:16px"></div>
+  <div class="acciones">
+    <button class="btn" id="btnCal">Calificar</button>
+  </div>
+</section>
+
+<section id="final">
+  <div class="nota-final" id="notaBox">
+    <span style="font-size:.95rem;opacity:.92">Tu nota</span>
+    <span class="big" id="notaBig">—</span>
+    <span id="notaTxt" style="font-size:1.02rem"></span>
+  </div>
+  <div class="card" id="repasoBox">
+    <h2>Qué repasar</h2>
+    <div class="repasar" id="repaso"></div>
+  </div>
+  <div class="acciones">
+    <button class="btn" id="btnOtra">Hacerlo otra vez</button>
+    <a class="btn sec" href="plan-espanol2.html" style="text-decoration:none;display:inline-block">Volver al plan</a>
+  </div>
+  <div class="card">
+    <h2>Revisión pregunta por pregunta</h2>
+    <p style="font-size:.93rem;color:var(--soft)">Lee las explicaciones, sobre todo las de las que fallaste.</p>
+  </div>
+  <div id="revision" style="display:flex;flex-direction:column;gap:16px"></div>
+</section>
+<script>
+const BANCO=[{"p": "La metáfora consiste en usar palabras con un sentido distinto del propio, en virtud de una comparación…", "o": ["táctica", "tácita", "directa", "explícita"], "c": 1, "e": "🔴 TÁCITA, o sea callada: la comparación está pero no se dice. Tu cuaderno escribió «táctica» y eso es otra palabra.", "s": 1}, {"p": "¿Qué es la sinestesia?", "o": ["La repetición de un sonido", "La unión de sensaciones de diferentes sentidos", "Un verso sin rima", "Un sinónimo de metáfora"], "c": 1, "e": "Unión de sensaciones de diferentes sentidos. Ej.: «un dulce sonido» mezcla gusto y oído.", "s": 1}, {"p": "«Un grito amarillo rompió la tarde.» ¿Qué figura hay?", "o": ["Sinestesia", "Métrica", "Evocación", "Armonía"], "c": 0, "e": "Sinestesia: mezcla el oído (grito) con la vista (amarillo).", "s": 1}, {"p": "¿Qué es un verso?", "o": ["Una estrofa completa", "Cada línea de un poema", "Un poema corto", "La rima final"], "c": 1, "e": "Cada línea de un poema.", "s": 1}, {"p": "La métrica es la ciencia que trata del…", "o": ["significado de las palabras", "ritmo, la estructura y la combinación de los versos", "origen de los idiomas", "uso de las mayúsculas"], "c": 1, "e": "Del ritmo, la estructura y la combinación de los versos.", "s": 1}, {"p": "Esplendor significa brillo, grandeza y…", "o": ["magnificencia", "magnificiencia", "maginficencia", "magnifiscencia"], "c": 0, "e": "Magnificencia. Tu cuaderno escribió «magnificiencia», con una i de más.", "s": 1}, {"p": "¿Qué significa «evocación»?", "o": ["Gritar con fuerza", "Traer algo a la memoria o a la imaginación", "Rimar dos versos", "Adornar un texto"], "c": 1, "e": "Traer algo a la memoria o a la imaginación.", "s": 1}, {"p": "Armonía es la unión y combinación de sonidos…", "o": ["iguales y repetidos", "simultáneos y diferentes, pero acordes", "graves solamente", "producidos por un solo instrumento"], "c": 1, "e": "Sonidos simultáneos y diferentes, pero acordes.", "s": 1}, {"p": "Anhelo es el deseo intenso de…", "o": ["descifrar algo", "conseguir o alcanzar algo", "olvidar algo", "describir algo"], "c": 1, "e": "🔴 De CONSEGUIR o alcanzar algo. Tu cuaderno dice «descifrar» y está mal.", "s": 2}, {"p": "¿Qué es la añoranza?", "o": ["La alegría de un reencuentro", "La pena o melancolía por la ausencia o pérdida de algo querido", "El miedo a lo desconocido", "La tranquilidad después de una tormenta"], "c": 1, "e": "Pena o melancolía que se siente por la ausencia o la pérdida de algo o alguien querido.", "s": 2}, {"p": "La nostalgia es la tristeza con que una persona recuerda…", "o": ["el futuro", "épocas o personas del pasado", "sus deudas", "un lugar que no conoce"], "c": 1, "e": "Épocas o personas del pasado.", "s": 2}, {"p": "¿Qué es el nácar?", "o": ["Un tipo de viento", "Una sustancia brillante que recubre el interior de algunas conchas", "Una flor exótica", "Un instrumento musical"], "c": 1, "e": "La sustancia brillante del interior de algunas conchas. Por eso aparece tanto en la poesía modernista.", "s": 2}, {"p": "El céfiro es un viento suave y apacible que viene del…", "o": ["norte", "sur", "este", "oeste"], "c": 3, "e": "Del oeste (el poniente).", "s": 2}, {"p": "Serenidad es el estado de…", "o": ["angustia y desvelo", "tranquilidad y calma", "euforia", "nostalgia profunda"], "c": 1, "e": "Tranquilidad y calma.", "s": 2}, {"p": "Perfección es la cualidad de aquello que alcanzó un alto grado de…", "o": ["excelencia", "exquisitez", "ornamento", "delicadeza"], "c": 0, "e": "Excelencia.", "s": 2}, {"p": "¿Dónde surgió el modernismo?", "o": ["En España", "En Francia", "En Hispanoamérica", "En Inglaterra"], "c": 2, "e": "En Hispanoamérica, a finales del siglo XIX.", "s": 3}, {"p": "¿A finales de qué siglo surgió el modernismo?", "o": ["XVIII", "XIX", "XX", "XVII"], "c": 1, "e": "A finales del siglo XIX. Se desarrolló durante las primeras décadas del siglo XX.", "s": 3}, {"p": "El modernismo representó una renovación, sobre todo, de…", "o": ["el teatro", "la novela realista", "la poesía en lengua española", "el ensayo filosófico"], "c": 2, "e": "De la literatura en lengua española, especialmente de la poesía.", "s": 3}, {"p": "¿Qué defendía el parnasianismo?", "o": ["El arte y la perfección formal", "El uso de símbolos para sugerir", "La denuncia social", "El lenguaje coloquial"], "c": 0, "e": "El arte y la perfección formal: el poema trabajado como una pieza precisa.", "s": 3}, {"p": "¿Qué utilizaba el simbolismo?", "o": ["Datos históricos", "Imágenes y símbolos para expresar sentimientos e ideas", "Diálogos teatrales", "Versos sin rima únicamente"], "c": 1, "e": "Imágenes y símbolos para expresar sentimientos e ideas, en vez de decirlas directamente.", "s": 3}, {"p": "Los tres recursos con que los modernistas transformaron el lenguaje literario fueron…", "o": ["Rimas forzadas, versos cortos y refranes", "Expresiones elegantes, imágenes sensoriales y preocupación por la belleza", "Jerga popular, ironía y sátira", "Datos, cifras y descripciones técnicas"], "c": 1, "e": "Expresiones elegantes, imágenes sensoriales y una especial preocupación por la belleza.", "s": 3}, {"p": "¿Quién fue el principal representante del modernismo en Colombia?", "o": ["Guillermo Valencia", "Porfirio Barba Jacob", "José Asunción Silva", "Rubén Darío"], "c": 2, "e": "José Asunción Silva, reconocido por su innovación en la poesía y el manejo del ritmo.", "s": 4}, {"p": "¿Quién escribió «Nocturno III»?", "o": ["Guillermo Valencia", "José Asunción Silva", "Porfirio Barba Jacob", "Tomás Carrasquilla"], "c": 1, "e": "José Asunción Silva.", "s": 4}, {"p": "¿De quién es «Canción de la vida profunda»?", "o": ["Porfirio Barba Jacob", "José Asunción Silva", "Guillermo Valencia", "León de Greiff"], "c": 0, "e": "De Porfirio Barba Jacob.", "s": 4}, {"p": "¿De quién es «Ritos»?", "o": ["José Asunción Silva", "Porfirio Barba Jacob", "Guillermo Valencia", "Jorge Isaacs"], "c": 2, "e": "De Guillermo Valencia.", "s": 4}, {"p": "José Asunción Silva es reconocido por expresar…", "o": ["la lucha de clases", "la nostalgia, la melancolía y el paso del tiempo", "el humor costumbrista", "la épica de la independencia"], "c": 1, "e": "La nostalgia, la melancolía y el paso del tiempo, además de su manejo del ritmo.", "s": 4}, {"p": "¿Qué exploraron los escritores colombianos del modernismo?", "o": ["La sensibilidad, la belleza, la musicalidad y la expresión de los sentimientos", "La política y la economía", "La historia prehispánica", "La ciencia y la técnica"], "c": 0, "e": "La sensibilidad, la belleza, la musicalidad y la expresión de los sentimientos.", "s": 4}, {"p": "¿Cuál de estos nombres está bien escrito?", "o": ["Jose Asuncion Silva", "José Asunción Silva", "José Asuncion silva", "jose Asunción Silva"], "c": 1, "e": "José Asunción Silva: con tilde en José y en Asunción, y las tres palabras con mayúscula inicial.", "s": 4}, {"p": "«Se representan palacios, princesas, cisnes y lugares lejanos.» ¿Qué característica modernista es?", "o": ["Musicalidad", "Ambientes exóticos y refinados", "Exaltación de la naturaleza", "Lenguaje refinado"], "c": 1, "e": "Ambientes exóticos y refinados.", "s": 5}, {"p": "¿Qué característica se consigue con ritmos, rimas y sonidos?", "o": ["La musicalidad", "La búsqueda de la belleza", "La evocación", "El esteticismo"], "c": 0, "e": "La musicalidad: producen armonía al leer los poemas.", "s": 5}, {"p": "Jardines, flores, fuentes, paisajes y aves corresponden a…", "o": ["Lenguaje refinado", "Expresión de sentimientos", "Exaltación de la naturaleza", "Musicalidad"], "c": 2, "e": "Exaltación de la naturaleza.", "s": 5}, {"p": "¿Cuántas características de la poesía modernista registra tu cuaderno?", "o": ["Cuatro", "Cinco", "Seis", "Ocho"], "c": 2, "e": "Seis: belleza, musicalidad, naturaleza, sentimientos, ambientes exóticos y lenguaje refinado.", "s": 5}, {"p": "El uso de palabras cultas, metáforas y comparaciones corresponde a…", "o": ["el lenguaje refinado", "la musicalidad", "los ambientes exóticos", "la expresión de sentimientos"], "c": 0, "e": "Al lenguaje refinado.", "s": 5}, {"p": "Las emociones que más expresa la poesía modernista son…", "o": ["la rabia y la venganza", "la nostalgia, el amor, la tristeza y la soledad", "el orgullo patriótico", "la curiosidad científica"], "c": 1, "e": "La nostalgia, el amor, la tristeza y la soledad.", "s": 5}, {"p": "Una oración transitiva es aquella cuyo verbo…", "o": ["no necesita complemento", "admite un complemento directo", "siempre lleva circunstancial de lugar", "está en pasado"], "c": 1, "e": "Admite un complemento directo (CD): un elemento que recibe directamente la acción del verbo.", "s": 6}, {"p": "¿A qué preguntas responde el complemento directo?", "o": ["¿Cuándo? y ¿dónde?", "¿Qué? y ¿a quién? (cuando es persona)", "¿Cómo? y ¿por qué?", "¿Con quién? y ¿para qué?"], "c": 1, "e": "¿Qué? y, cuando se refiere a una persona, ¿a quién?", "s": 6}, {"p": "La estrategia para reconocer el CD es sustituirlo por…", "o": ["le, les", "lo, la, los, las", "me, te, se", "aquí, allí"], "c": 1, "e": "Por lo, la, los, las. Si la frase sigue teniendo sentido, es CD.", "s": 6}, {"p": "«Los estudiantes caminaron por el sendero» es…", "o": ["Transitiva, CD = por el sendero", "Intransitiva, con circunstancial de lugar", "Transitiva, CD = los estudiantes", "Intransitiva, con circunstancial de modo"], "c": 1, "e": "Intransitiva: «por el sendero» indica lugar, no es CD.", "s": 6}, {"p": "«Sofía preparó una deliciosa torta.» ¿Cuál es el CD?", "o": ["Sofía", "preparó", "una deliciosa torta", "no tiene CD"], "c": 2, "e": "Una deliciosa torta. ¿Qué preparó Sofía? La torta. Prueba: «Sofía la preparó».", "s": 6}, {"p": "«Los pájaros vuelan libremente.» ¿Qué es «libremente»?", "o": ["Complemento directo", "Complemento circunstancial de modo", "Sujeto", "Complemento circunstancial de lugar"], "c": 1, "e": "Circunstancial de modo: dice cómo vuelan. La oración es intransitiva.", "s": 6}, {"p": "«Camila cocinó en la cocina de su madre.» La oración es…", "o": ["Transitiva, porque es larga", "Transitiva, CD = en la cocina", "Intransitiva, con circunstancial de lugar", "Intransitiva, con circunstancial de modo"], "c": 2, "e": "Intransitiva: «en la cocina de su madre» dice dónde, es circunstancial de lugar. La longitud no decide nada.", "s": 6}, {"p": "¿Cuál es la forma correcta en el análisis «Mi papá ____ el automóvil»?", "o": ["arreglo", "arregló", "arrejo", "arreglo´"], "c": 1, "e": "🔴 ARREGLÓ, con tilde. Sin ella sería presente y en primera persona («yo arreglo»), y el sujeto «mi papá» dejaría de cuadrar.", "s": 6}, {"p": "Los complementos circunstanciales que menciona tu cuaderno indican…", "o": ["lugar, tiempo, modo o compañía", "persona, número y género", "sujeto y predicado", "causa y consecuencia"], "c": 0, "e": "Lugar, tiempo, modo o compañía.", "s": 6}, {"p": "«Emilia visitó a su abuela.» El CD es «a su abuela» y se pregunta…", "o": ["¿Qué visitó?", "¿A quién visitó?", "¿Dónde visitó?", "¿Cuándo visitó?"], "c": 1, "e": "¿A quién visitó? Se usa esa pregunta cuando el complemento directo es una persona.", "s": 6}];
+const TITULOS=["Vocabulario literario", "Vocabulario poético", "El modernismo: qué fue", "El modernismo en Colombia y sus autores", "Las características de la poesía modernista", "Oraciones transitivas e intransitivas"];
+const CUPOS=[4, 3, 3, 4, 3, 3];
+const TOTAL=20, MIN=30;
+
+const $=id=>document.getElementById(id);
+function baraja(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function armar(){
+  const sel=[];
+  CUPOS.forEach((cupo,k)=>{
+    const pool=baraja(BANCO.filter(q=>q.s===k+1));
+    sel.push(...pool.slice(0,cupo));
+  });
+  // si los cupos no suman 20, completar con lo que sobre
+  if(sel.length<TOTAL){
+    const resto=baraja(BANCO.filter(q=>!sel.includes(q)));
+    sel.push(...resto.slice(0,TOTAL-sel.length));
+  }
+  return baraja(sel).slice(0,TOTAL).map(q=>{
+    const idx=q.o.map((t,i)=>({t,i}));
+    const mez=baraja(idx);
+    return {p:q.p, e:q.e, s:q.s, ops:mez.map(x=>x.t), c:mez.findIndex(x=>x.i===q.c)};
+  });
+}
+
+let preguntas=[], resp=[], timer=null, quedan=MIN*60, corriendo=false;
+
+function pintarPreguntas(){
+  const cont=$("preguntas"); cont.innerHTML="";
+  preguntas.forEach((q,i)=>{
+    const d=document.createElement("div"); d.className="q"; d.id="q"+i;
+    d.innerHTML='<span class="qn">Pregunta '+(i+1)+' de '+TOTAL+'</span>'+
+      '<p class="qt">'+q.p+'</p>'+
+      '<div class="ops">'+q.ops.map((o,j)=>
+        '<label class="op" data-q="'+i+'" data-o="'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"><span>'+o+'</span></label>'
+      ).join("")+'</div>'+
+      '<div class="expl"><b>La respuesta correcta es:</b> '+q.ops[q.c]+'<br>'+q.e+'</div>';
+    cont.appendChild(d);
+  });
+  cont.querySelectorAll(".op").forEach(l=>{
+    l.addEventListener("click",()=>{
+      const qi=+l.dataset.q, oi=+l.dataset.o;
+      resp[qi]=oi;
+      document.querySelectorAll('.op[data-q="'+qi+'"]').forEach(x=>x.classList.remove("sel"));
+      l.classList.add("sel");
+      l.querySelector("input").checked=true;
+      $("cuenta").textContent=resp.filter(x=>x!==null&&x!==undefined).length+" de "+TOTAL+" contestadas";
+    });
+  });
+}
+
+function tic(){
+  quedan--;
+  const m=String(Math.floor(quedan/60)).padStart(2,"0"), s=String(quedan%60).padStart(2,"0");
+  $("reloj").textContent=m+":"+s;
+  $("reloj").classList.toggle("poco",quedan<=300);
+  if(quedan<=0){clearInterval(timer); calificar(true);}
+}
+
+function empezar(){
+  preguntas=armar(); resp=new Array(TOTAL).fill(null);
+  quedan=MIN*60; $("reloj").textContent="30:00"; $("reloj").classList.remove("poco");
+  $("cuenta").textContent="0 de "+TOTAL+" contestadas";
+  pintarPreguntas();
+  $("inicio").classList.remove("on"); $("final").classList.remove("on"); $("prueba").classList.add("on");
+  corriendo=true; clearInterval(timer); timer=setInterval(tic,1000);
+  window.scrollTo(0,0);
+}
+
+function calificar(porTiempo){
+  if(!corriendo) return;
+  const faltan=resp.filter(x=>x===null||x===undefined).length;
+  if(!porTiempo && faltan>0 && !confirm("Te faltan "+faltan+" preguntas sin contestar. ¿Califico igual?")) return;
+  corriendo=false; clearInterval(timer);
+
+  let bien=0; const fallosPorSes={};
+  preguntas.forEach((q,i)=>{
+    if(resp[i]===q.c) bien++;
+    else fallosPorSes[q.s]=(fallosPorSes[q.s]||0)+1;
+  });
+  const nota=Math.round((1+(bien/TOTAL)*4)*10)/10;
+  const pasa=nota>=3.0;
+
+  $("notaBig").textContent=nota.toFixed(1).replace(".",",");
+  $("notaBox").classList.toggle("pasa",pasa);
+  $("notaTxt").textContent=bien+" de "+TOTAL+" correctas. "+
+    (porTiempo?"Se acabó el tiempo. ":"")+
+    (bien===TOTAL?"Perfecto. No falló ni una. 🎉":
+     pasa?(nota>=4.5?"Eso está muy bien. Repasa lo poquito que falló y listo.":"Pasaste. Ahora sube la nota repasando lo de abajo."):
+     "No alcanzó. Mira abajo qué sesiones repasar y vuelve a intentarlo.");
+
+  const rep=$("repaso"); rep.innerHTML="";
+  const ord=Object.keys(fallosPorSes).map(Number).sort((a,b)=>fallosPorSes[b]-fallosPorSes[a]);
+  if(!ord.length){
+    rep.innerHTML='<p style="font-size:.97rem">No fallaste ninguna. No hay nada que repasar. 🎉</p>';
+  } else {
+    ord.forEach(sn=>{
+      const n=fallosPorSes[sn];
+      const row=document.createElement("div"); row.className="rp";
+      row.innerHTML='<span class="rb">'+n+(n===1?" fallo":" fallos")+'</span><span>Sesión '+sn+' — '+TITULOS[sn-1]+'</span>';
+      rep.appendChild(row);
+    });
+  }
+
+  const rev=$("revision"); rev.innerHTML="";
+  preguntas.forEach((q,i)=>{
+    const d=document.createElement("div"); d.className="q revisado";
+    const mia=resp[i];
+    d.innerHTML='<span class="qn">Pregunta '+(i+1)+' · sesión '+q.s+(mia===q.c?' · ✅':' · ❌')+'</span>'+
+      '<p class="qt">'+q.p+'</p>'+
+      '<div class="ops">'+q.ops.map((o,j)=>{
+        let cls="op"; if(j===q.c) cls+=" ok"; else if(j===mia) cls+=" bad";
+        const marca=j===mia?" <b>(tu respuesta)</b>":"";
+        return '<div class="'+cls+'"><span>'+o+marca+'</span></div>';
+      }).join("")+'</div>'+
+      '<div class="expl">'+q.e+'</div>';
+    rev.appendChild(d);
+  });
+
+  $("prueba").classList.remove("on"); $("final").classList.add("on");
+  window.scrollTo(0,0);
+}
+
+$("btnStart").addEventListener("click",empezar);
+$("btnCal").addEventListener("click",()=>calificar(false));
+$("btnOtra").addEventListener("click",empezar);
+</script></div>
+</body>
+</html>

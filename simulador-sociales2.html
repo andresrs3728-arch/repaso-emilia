@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sociales · 2.º periodo · Simulador</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Lexend:wght@400;500;600;700&family=Gochi+Hand&display=swap">
+<style>
+:root{
+  --paper:#F7F4FB;--sheet:#fff;--ink:#2A2140;--soft:#6B6283;--line:#E4DDF0;
+  --violet:#7B3FE4;--pink:#E8418A;--teal:#0F7C80;--mango:#E07A00;--lima:#4E8C1E;--rojo:#D32F4A;
+  --violet-soft:#F2EBFF;--pink-soft:#FFEDF5;--teal-soft:#E3F6F6;--mango-soft:#FFF2DE;--lima-soft:#EEF8E2;--rojo-soft:#FFEBEE;
+  --on:#fff;
+  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --body:"Lexend","Segoe UI",system-ui,sans-serif;
+  --hand:"Gochi Hand",cursive;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --paper:#16121F;--sheet:#211B2E;--ink:#F1ECFA;--soft:#B3A9C9;--line:#3A3150;
+  --violet:#A98BFF;--pink:#FF6FAE;--teal:#4FC9C9;--mango:#FFB454;--lima:#A8D96A;--rojo:#FF7585;
+  --violet-soft:#2C2342;--pink-soft:#36203A;--teal-soft:#15323A;--mango-soft:#3A2E1B;--lima-soft:#243318;--rojo-soft:#3A1E26;
+  --on:#16121F;color-scheme:dark;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55;
+  padding:26px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px));
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1{font-family:var(--display);font-size:clamp(2rem,7.5vw,3rem);margin:0;line-height:1.04;letter-spacing:-.02em}
+h2{font-family:var(--display);font-size:clamp(1.3rem,4.5vw,1.7rem);margin:0;line-height:1.15}
+h3{font-family:var(--display);font-size:1.08rem;margin:0}
+h4{margin:0;font-family:var(--display);font-size:.98rem}
+p{margin:0}
+a{color:var(--violet)}
+ul,ol{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:6px}
+.hand{font-family:var(--hand);font-size:1.35rem;color:var(--pink);line-height:1}
+.lead{font-size:1.05rem;color:var(--soft)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.back{text-decoration:none;font-weight:600;font-size:.92rem;color:var(--soft);
+  border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--sheet)}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:20px;padding:20px;
+  display:flex;flex-direction:column;gap:14px}
+.countdown{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;border:0;
+  border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.countdown label{font-size:.9rem;opacity:.92;font-weight:600}
+.countdown input[type=date]{font-family:var(--body);font-size:1rem;padding:10px 12px;border-radius:12px;
+  border:0;background:rgba(255,255,255,.95);color:#2A2140;width:100%;max-width:260px}
+.cd-big{font-family:var(--display);font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.1}
+.cd-sub{font-size:.95rem;opacity:.93}
+.bar{height:14px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--teal),var(--lima));transition:width .4s ease}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--soft);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fix{border-radius:16px;padding:15px 16px;background:var(--rojo-soft);border-left:5px solid var(--rojo);
+  display:flex;flex-direction:column;gap:7px}
+.fix .mal{font-family:var(--mono);font-size:.88rem;background:rgba(211,47,74,.12);padding:7px 10px;border-radius:9px}
+.fix .bien{font-size:.95rem}
+.fix .bien b{color:var(--lima)}
+.ses{background:var(--sheet);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.ses>summary{list-style:none;cursor:pointer;padding:17px 19px;display:flex;gap:13px;align-items:center}
+.ses>summary::-webkit-details-marker{display:none}
+.ses .num{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--display);font-size:1.05rem;background:var(--violet-soft);color:var(--violet)}
+.ses[open] .num{background:var(--violet);color:#fff}
+.ses .stit{font-family:var(--display);font-size:1.06rem;line-height:1.2}
+.ses .ssub{font-size:.85rem;color:var(--soft)}
+.ses .cuerpo{padding:0 19px 19px;display:flex;flex-direction:column;gap:14px}
+.box{border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.box.truco{background:var(--teal-soft);border-left:4px solid var(--teal)}
+.box.ojo{background:var(--mango-soft);border-left:4px solid var(--mango)}
+.box.truco h4{color:var(--teal)}
+.box.ojo h4{color:var(--mango)}
+.ej{border:1px dashed var(--line);border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:9px}
+.ej .preg{font-weight:600;font-size:.96rem}
+.ej button{align-self:flex-start;font-family:var(--body);font-weight:600;font-size:.88rem;cursor:pointer;
+  border:1px solid var(--line);background:var(--paper);color:var(--soft);border-radius:999px;padding:7px 14px}
+.ej .resp{display:none;font-size:.94rem;background:var(--lima-soft);border-left:4px solid var(--lima);
+  border-radius:11px;padding:11px 13px}
+.ej.abierto .resp{display:block}
+.chk{display:flex;flex-direction:column;gap:9px}
+.chk label{display:flex;gap:11px;align-items:flex-start;font-size:.96rem;cursor:pointer}
+.chk input{margin-top:3px;width:19px;height:19px;accent-color:var(--violet);flex:0 0 auto}
+.cal{display:flex;flex-direction:column;gap:8px}
+.cal .dia{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;
+  border-bottom:1px solid var(--line);padding-bottom:8px}
+.cal .fecha{font-family:var(--mono);font-size:.84rem;color:var(--violet);font-weight:700;white-space:nowrap}
+.fuentes{font-size:.9rem;color:var(--soft)}
+.fuentes li{line-height:1.45}
+.cta{display:inline-block;text-decoration:none;font-weight:700;background:var(--violet);color:#fff;
+  border-radius:14px;padding:14px 22px;text-align:center}
+.pill{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;background:var(--violet-soft);color:var(--violet)}
+
+.q{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.q .qn{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.q .qt{font-size:1.02rem;font-weight:600;line-height:1.4}
+.ops{display:flex;flex-direction:column;gap:9px}
+.op{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:13px;
+  padding:12px 14px;cursor:pointer;font-size:.97rem;background:var(--paper)}
+.op input{margin-top:3px;width:19px;height:19px;accent-color:var(--violet);flex:0 0 auto}
+.op.sel{border-color:var(--violet);background:var(--violet-soft)}
+.op.ok{border-color:var(--lima);background:var(--lima-soft)}
+.op.bad{border-color:var(--rojo);background:var(--rojo-soft)}
+.expl{display:none;font-size:.94rem;border-radius:12px;padding:12px 14px;
+  background:var(--teal-soft);border-left:4px solid var(--teal)}
+.revisado .expl{display:block}
+.hud{position:sticky;top:0;z-index:9;background:var(--sheet);border:1px solid var(--line);
+  border-radius:16px;padding:13px 17px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.hud .reloj{font-family:var(--mono);font-size:1.25rem;font-weight:700}
+.hud .reloj.poco{color:var(--rojo)}
+.hud .cuenta{font-size:.9rem;color:var(--soft)}
+.btn{font-family:var(--body);font-weight:700;font-size:1rem;cursor:pointer;border:0;border-radius:14px;
+  padding:15px 24px;background:var(--violet);color:#fff}
+.btn.sec{background:var(--sheet);color:var(--violet);border:2px solid var(--violet)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.acciones{display:flex;gap:12px;flex-wrap:wrap}
+.nota-final{border-radius:22px;padding:26px;color:#fff;display:flex;flex-direction:column;gap:10px;
+  background:linear-gradient(135deg,var(--violet),var(--pink))}
+.nota-final.pasa{background:linear-gradient(135deg,var(--teal),var(--lima))}
+.nota-final .big{font-family:var(--display);font-size:clamp(3rem,16vw,5rem);line-height:1}
+.repasar{display:flex;flex-direction:column;gap:9px}
+.rp{display:grid;grid-template-columns:auto 1fr;gap:11px;align-items:baseline;font-size:.95rem}
+.rp .rb{font-family:var(--mono);font-weight:700;color:var(--rojo);white-space:nowrap}
+#inicio,#prueba,#final{display:none}
+#inicio.on,#prueba.on,#final.on{display:flex;flex-direction:column;gap:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <span class="hand">Para Emilia 💜</span>
+  <a class="back" href="plan-sociales2.html">← Volver al plan</a>
+</div>
+
+<section id="inicio" class="on">
+  <div>
+    <span class="pill">🌎 Sociales · segundo periodo</span>
+    <h1 style="margin-top:10px">Simulador del examen</h1>
+  </div>
+  <p class="lead"><b>20 preguntas</b> sacadas de un banco de 42, distintas cada vez. Tienes <b>30 minutos</b>. Se califica de 1,0 a 5,0 y pasa con <b>3,0</b>. Al final te explica cada respuesta y te dice exactamente qué sesión repasar.</p>
+  <div class="card">
+    <h3>Antes de empezar</h3>
+    <ul style="font-size:.96rem">
+      <li>Hazlo sin el cuaderno al lado. Si lo miras, el resultado no te sirve de nada.</li>
+      <li>Si no sabes una, contesta igual y sigue: el reloj corre.</li>
+      <li>Puedes repetirlo las veces que quieras; las preguntas cambian de orden.</li>
+    </ul>
+  </div>
+  <button class="btn" id="btnStart">Empezar el simulador</button>
+</section>
+
+<section id="prueba">
+  <div class="hud">
+    <span class="reloj" id="reloj">30:00</span>
+    <span class="cuenta" id="cuenta">0 de 20 contestadas</span>
+  </div>
+  <div id="preguntas" style="display:flex;flex-direction:column;gap:16px"></div>
+  <div class="acciones">
+    <button class="btn" id="btnCal">Calificar</button>
+  </div>
+</section>
+
+<section id="final">
+  <div class="nota-final" id="notaBox">
+    <span style="font-size:.95rem;opacity:.92">Tu nota</span>
+    <span class="big" id="notaBig">—</span>
+    <span id="notaTxt" style="font-size:1.02rem"></span>
+  </div>
+  <div class="card" id="repasoBox">
+    <h2>Qué repasar</h2>
+    <div class="repasar" id="repaso"></div>
+  </div>
+  <div class="acciones">
+    <button class="btn" id="btnOtra">Hacerlo otra vez</button>
+    <a class="btn sec" href="plan-sociales2.html" style="text-decoration:none;display:inline-block">Volver al plan</a>
+  </div>
+  <div class="card">
+    <h2>Revisión pregunta por pregunta</h2>
+    <p style="font-size:.93rem;color:var(--soft)">Lee las explicaciones, sobre todo las de las que fallaste.</p>
+  </div>
+  <div id="revision" style="display:flex;flex-direction:column;gap:16px"></div>
+</section>
+<script>
+const BANCO=[{"p": "¿En qué siglo surgió el constitucionalismo moderno?", "o": ["Siglo XVI", "Siglo XVII", "Siglo XVIII", "Siglo XIX"], "c": 2, "e": "Siglo XVIII (finales de los años 1700). Tu cuaderno escribió «XVII (18)» y se contradice: la buena es XVIII, porque lo detonan 1776 y 1789.", "s": 1}, {"p": "¿Cuál era el objetivo prioritario del constitucionalismo moderno?", "o": ["Ampliar las colonias europeas", "Poner fin al poder absoluto e ilimitado de los monarcas", "Crear la Organización de las Naciones Unidas", "Repartir las tierras comunales"], "c": 1, "e": "Nació para acabar con el poder absoluto e ilimitado de los monarcas.", "s": 1}, {"p": "Los dos procesos revolucionarios que dieron origen al constitucionalismo moderno fueron…", "o": ["La Revolución Industrial y la Revolución Rusa", "La independencia de Estados Unidos y la Revolución Francesa", "La independencia de Colombia y la Revolución Mexicana", "La Guerra de los Siete Años y el motín del té"], "c": 1, "e": "La independencia de Estados Unidos (1776) y la Revolución Francesa (1789).", "s": 1}, {"p": "«Todo poder político legítimo emana de la soberanía popular.» Ese enunciado es…", "o": ["Un principio del constitucionalismo", "Una cláusula de la Ley del Timbre", "Una frase de la Declaración de Independencia", "Una consecuencia del cercamiento"], "c": 0, "e": "Es uno de los principios rectores del constitucionalismo: el poder viene del pueblo y debe estar regulado por el derecho.", "s": 1}, {"p": "¿Qué significa «Estado de derecho»?", "o": ["Que el Estado tiene derecho a cobrar impuestos", "Que el que gobierna también está sometido a la ley", "Que solo los jueces pueden hacer leyes", "Que la Constitución se puede cambiar cuando el rey quiera"], "c": 1, "e": "Significa que el poder está regulado rigurosamente por el derecho: el que manda también obedece la ley.", "s": 1}, {"p": "¿Por qué se dice que la Constitución es «la norma de las normas»?", "o": ["Porque es la más larga", "Porque la escribió el presidente", "Porque está en el vértice del ordenamiento y las demás normas se le subordinan", "Porque es la más antigua del país"], "c": 2, "e": "Se ubica en el vértice superior del ordenamiento jurídico: leyes, decretos y reglamentos deben subordinarse a ella.", "s": 2}, {"p": "El principio de supremacía constitucional implica que…", "o": ["Ninguna autoridad puede expedir disposiciones que contraríen la Constitución", "El Congreso está por encima de la Constitución", "La Constitución solo rige en la capital", "Los decretos valen más que las leyes"], "c": 0, "e": "Ninguna autoridad puede expedir disposiciones contrarias a la Constitución; si lo hace, esa norma se cae.", "s": 2}, {"p": "¿Para qué sirve el control de constitucionalidad?", "o": ["Para contar los votos en las elecciones", "Para hacer efectiva la supremacía de la Constitución", "Para recaudar los impuestos", "Para nombrar a los ministros"], "c": 1, "e": "Es el mecanismo con el que los Estados democráticos hacen efectiva la supremacía constitucional.", "s": 2}, {"p": "¿A quién se le encomienda el control de constitucionalidad?", "o": ["A la Policía", "A las asambleas locales", "A tribunales o cortes especializadas", "Al Ejército"], "c": 2, "e": "A tribunales o cortes especializadas. En Colombia, a la Corte Constitucional.", "s": 2}, {"p": "Ordena de mayor a menor jerarquía:", "o": ["Decreto → Constitución → Ley", "Constitución → Ley → Decreto", "Ley → Constitución → Decreto", "Reglamento → Ley → Constitución"], "c": 1, "e": "Constitución, luego ley, luego decreto y por último reglamento. Nada de abajo puede contradecir lo de arriba.", "s": 2}, {"p": "¿Qué entidad sanciona a quienes atenten contra el presupuesto público?", "o": ["La Procuraduría", "La Fiscalía", "La Contraloría", "La Corte Constitucional"], "c": 2, "e": "🔴 La CONTRALORÍA, mediante el control fiscal. Tu cuaderno se lo atribuye a la Procuraduría y ahí está el error.", "s": 3}, {"p": "¿Cuál es la función principal de la Procuraduría?", "o": ["El control fiscal de los recursos públicos", "El control disciplinario de los servidores públicos", "Dictar sentencias penales", "Expedir las leyes"], "c": 1, "e": "La Procuraduría ejerce el control disciplinario sobre los servidores públicos y defiende los derechos humanos.", "s": 3}, {"p": "¿Cuál es la función de la Fiscalía?", "o": ["Llevar a cabo los procesos judiciales e investigar los delitos", "Vigilar el presupuesto", "Sancionar disciplinariamente a los alcaldes", "Redactar la Constitución"], "c": 0, "e": "La Fiscalía investiga los delitos y acusa ante los jueces.", "s": 3}, {"p": "«Contar la plata» es el truco para recordar a…", "o": ["La Procuraduría", "La Contraloría", "La Fiscalía", "El Congreso"], "c": 1, "e": "Contraloría → contar la plata (control fiscal). Procuraduría → procurar que el funcionario se porte bien. Fiscalía → investigar delitos.", "s": 3}, {"p": "Los órganos de control aseguran que la Constitución no sea…", "o": ["Una ley más del montón", "Una simple declaración formal de intenciones", "Un documento secreto", "Una norma extranjera"], "c": 1, "e": "Aseguran que sea un texto normativo vinculante y plenamente vigente, no una simple declaración formal de intenciones.", "s": 3}, {"p": "Un alcalde desvía dinero de una obra pública. ¿Qué entidad ejerce el control fiscal sobre ese hecho?", "o": ["La Contraloría", "La Procuraduría", "El Congreso", "La Registraduría"], "c": 0, "e": "La Contraloría: es la que vigila el uso de los recursos públicos. (La Procuraduría lo investigaría disciplinariamente y la Fiscalía, penalmente.)", "s": 3}, {"p": "¿Qué pensador teorizó la división de poderes?", "o": ["Thomas Jefferson", "Montesquieu", "George Washington", "Adam Smith"], "c": 1, "e": "Montesquieu. La división de poderes es la piedra angular del Estado democrático.", "s": 4}, {"p": "¿Para evitar qué se concibió la división de poderes?", "o": ["La pobreza", "La tiranía y la concentración desmedida del mando", "Las guerras entre colonias", "El contrabando"], "c": 1, "e": "Para evitar la tiranía y la concentración desmedida del mando.", "s": 4}, {"p": "Las tres ramas del poder público son…", "o": ["Ejecutiva, legislativa y judicial", "Ejecutiva, fiscal y militar", "Legislativa, disciplinaria y electoral", "Central, departamental y municipal"], "c": 0, "e": "Ejecutiva, legislativa y judicial: autónomas e independientes entre sí.", "s": 4}, {"p": "¿Cuál rama hace las leyes?", "o": ["La ejecutiva", "La judicial", "La legislativa", "La Contraloría"], "c": 2, "e": "La legislativa (el Congreso). La ejecutiva gobierna y administra; la judicial aplica la ley y resuelve conflictos.", "s": 4}, {"p": "El «principio de contención» consiste en que…", "o": ["Cada rama frena a las otras para que ninguna se desborde", "El presidente contiene al Congreso", "Se contienen los gastos del Estado", "Se limita el número de leyes al año"], "c": 0, "e": "Se distribuye el poder entre ramas autónomas e independientes, de modo que cada una contenga a las demás.", "s": 4}, {"p": "¿Cuántas colonias británicas se establecieron en la costa atlántica de Norteamérica?", "o": ["Diez", "Doce", "Trece", "Quince"], "c": 2, "e": "Trece, agrupadas en colonias del norte, del centro y del sur.", "s": 5}, {"p": "¿En qué basaron su economía las colonias del norte?", "o": ["En las plantaciones de algodón", "En el comercio marítimo, la pesca y la pequeña manufactura", "En la minería de oro", "En la ganadería extensiva"], "c": 1, "e": "Comercio marítimo, pesca y pequeña manufactura.", "s": 5}, {"p": "¿Por qué la corona británica impuso nuevos tributos a las colonias?", "o": ["Para financiar la Revolución Industrial", "Para compensar las deudas de la Guerra de los Siete Años", "Para comprar Luisiana", "Para pagar la Constitución de 1787"], "c": 1, "e": "Tras la Guerra de los Siete Años, buscó compensar sus deudas con nuevos tributos y leyes mercantilistas.", "s": 5}, {"p": "¿Qué significa el lema «no hay impuestos sin representación»?", "o": ["Que los impuestos debían pagarse en especie", "Que no se les podía cobrar tributos sin que sus asambleas locales fueran consultadas", "Que solo el rey podía cobrar impuestos", "Que las colonias no querían pagar nada nunca"], "c": 1, "e": "La corona legislaba y cobraba sin consultar a las asambleas locales de las colonias.", "s": 5}, {"p": "¿Qué frustró a los colonos tras 1763?", "o": ["La prohibición británica de expandir asentamientos hacia el oeste", "El cierre del puerto de Boston", "La abolición de las asambleas", "El fin del comercio con Francia"], "c": 0, "e": "La prohibición de expandirse al oeste frustró a colonos y campesinos que buscaban nuevas tierras cultivables.", "s": 5}, {"p": "¿En qué año fue el motín del té de Boston?", "o": ["1763", "1773", "1775", "1776"], "c": 1, "e": "1773. Fue el hecho con el que escaló el conflicto.", "s": 5}, {"p": "¿Dónde estallaron los primeros enfrentamientos armados, en 1775?", "o": ["Filadelfia y Boston", "Lexington y Concord", "Nueva York y Virginia", "Yorktown y Saratoga"], "c": 1, "e": "En Lexington y Concord, en 1775. Ahí se consolidó el Ejército Continental bajo George Washington.", "s": 5}, {"p": "¿Quién redactó principalmente la Declaración de Independencia?", "o": ["George Washington", "Montesquieu", "Thomas Jefferson", "Benjamin Franklin"], "c": 2, "e": "Thomas Jefferson. Se aprobó el 4 de julio de 1776 en Filadelfia, en el Segundo Congreso Continental.", "s": 5}, {"p": "Según la Declaración de 1776, los derechos inalienables son…", "o": ["La propiedad, el voto y la educación", "La vida, la libertad y la búsqueda de la felicidad", "El trabajo, la salud y la vivienda", "La igualdad, la fraternidad y la libertad"], "c": 1, "e": "La vida, la libertad y la búsqueda de la felicidad.", "s": 5}, {"p": "¿Qué creó la Constitución redactada en la Convención de Filadelfia de 1787?", "o": ["Una monarquía parlamentaria", "Una confederación sin gobierno central", "Una república federal", "Un imperio colonial"], "c": 2, "e": "Una república federal que equilibró un gobierno central fuerte con la autonomía de los estados.", "s": 5}, {"p": "¿Cuál de estos nombres está bien escrito?", "o": ["Massachussets", "Pennsylvania", "New Hamshire", "Mary Land"], "c": 1, "e": "Pennsylvania. Los otros van así: Massachusetts, New Hampshire y Maryland (una sola palabra).", "s": 5}, {"p": "¿Dónde y cuándo se inició la Revolución Industrial?", "o": ["En Francia, a comienzos del siglo XIX", "En Gran Bretaña, a mediados del siglo XVIII", "En Estados Unidos, tras 1776", "En Alemania, a finales del siglo XVII"], "c": 1, "e": "En Gran Bretaña, a mediados del siglo XVIII, y se extendió después por Europa y Norteamérica.", "s": 6}, {"p": "La Revolución Industrial supuso el paso de…", "o": ["Una economía industrial a una agraria", "Una economía agraria y artesanal a una urbana e industrial", "Una economía feudal a una esclavista", "Una economía de trueque a una monetaria"], "c": 1, "e": "De una economía agraria y artesanal, basada en el trabajo manual, a una urbana e industrial con producción mecanizada en fábricas.", "s": 6}, {"p": "¿Qué fue el cercamiento de las tierras comunales?", "o": ["Un acercamiento entre campesinos y terratenientes", "Poner cercas a las tierras comunes y volverlas privadas", "Repartir las tierras del rey entre los campesinos", "Prohibir la agricultura en las ciudades"], "c": 1, "e": "🔴 Cercamiento (enclosures): les pusieron cercas y pasaron a ser propiedad privada. Tu cuaderno dice «acercamiento» y eso significa lo contrario.", "s": 6}, {"p": "¿Qué consecuencia social tuvo el cercamiento?", "o": ["Los campesinos se enriquecieron", "Dejó sin tierra a muchos campesinos, que se volvieron mano de obra de las fábricas", "Aumentó el número de monarcas", "Acabó con el comercio marítimo"], "c": 1, "e": "Al quedarse sin tierra, los campesinos migraron a las ciudades y se convirtieron en la mano de obra industrial.", "s": 6}, {"p": "¿Qué es el barbecho?", "o": ["Un tipo de abono", "Dejar la tierra sin sembrar un tiempo para que se recupere", "Una máquina sembradora", "Una raza de ganado"], "c": 1, "e": "Es dejar la tierra descansando sin cultivar. La rotación cuatrienal permitió prescindir de él.", "s": 6}, {"p": "¿Cuál fue la fuente energética que alimentó las máquinas de vapor?", "o": ["El petróleo", "La electricidad", "El carbón mineral", "La madera"], "c": 2, "e": "El carbón mineral, abundante en Gran Bretaña y situado a poca profundidad.", "s": 6}, {"p": "¿Para qué sirvió el hierro en la Revolución Industrial?", "o": ["Para fabricar herramientas, estructuras industriales y rieles de ferrocarril", "Para alimentar las máquinas de vapor", "Para abonar los cultivos", "Para fabricar telas"], "c": 0, "e": "El hierro permitió fabricar herramientas, estructuras industriales y rieles de ferrocarril.", "s": 6}, {"p": "¿De dónde salió el capital que financió la industrialización británica?", "o": ["De préstamos de Estados Unidos", "Del comercio atlántico y el dominio colonial de los siglos XVII y XVIII", "De los impuestos al té", "De la venta de tierras comunales a Francia"], "c": 1, "e": "El dominio marítimo y colonial permitió acumular fortunas del comercio atlántico, y se sumaron bancos privados, sociedades por acciones y créditos estables.", "s": 6}, {"p": "Además del capital, ¿qué otra ventaja tenía Gran Bretaña para industrializarse?", "o": ["Yacimientos de carbón y hierro cerca de ríos navegables y puertos", "El clima más cálido de Europa", "La mayor población del mundo", "No tener colonias"], "c": 0, "e": "Carbón y hierro a poca profundidad y cerca de ríos navegables y puertos marítimos.", "s": 6}, {"p": "La rotación cuatrienal sin barbecho sirvió para…", "o": ["Reducir la población rural", "Multiplicar la productividad del campo y garantizar alimentos abundantes", "Cerrar las fábricas en invierno", "Sustituir el carbón por leña"], "c": 1, "e": "Junto con las sembradoras mecánicas, los abonos y la selección ganadera, multiplicó la productividad y garantizó alimentos abundantes.", "s": 6}];
+const TITULOS=["Constitucionalismo moderno y Estado de derecho", "La Constitución como norma suprema", "Los órganos de control: la corrección más importante", "La división de poderes", "Las 13 colonias y la independencia de Estados Unidos", "La Revolución Industrial"];
+const CUPOS=[3, 3, 4, 3, 4, 3];
+const TOTAL=20, MIN=30;
+
+const $=id=>document.getElementById(id);
+function baraja(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function armar(){
+  const sel=[];
+  CUPOS.forEach((cupo,k)=>{
+    const pool=baraja(BANCO.filter(q=>q.s===k+1));
+    sel.push(...pool.slice(0,cupo));
+  });
+  // si los cupos no suman 20, completar con lo que sobre
+  if(sel.length<TOTAL){
+    const resto=baraja(BANCO.filter(q=>!sel.includes(q)));
+    sel.push(...resto.slice(0,TOTAL-sel.length));
+  }
+  return baraja(sel).slice(0,TOTAL).map(q=>{
+    const idx=q.o.map((t,i)=>({t,i}));
+    const mez=baraja(idx);
+    return {p:q.p, e:q.e, s:q.s, ops:mez.map(x=>x.t), c:mez.findIndex(x=>x.i===q.c)};
+  });
+}
+
+let preguntas=[], resp=[], timer=null, quedan=MIN*60, corriendo=false;
+
+function pintarPreguntas(){
+  const cont=$("preguntas"); cont.innerHTML="";
+  preguntas.forEach((q,i)=>{
+    const d=document.createElement("div"); d.className="q"; d.id="q"+i;
+    d.innerHTML='<span class="qn">Pregunta '+(i+1)+' de '+TOTAL+'</span>'+
+      '<p class="qt">'+q.p+'</p>'+
+      '<div class="ops">'+q.ops.map((o,j)=>
+        '<label class="op" data-q="'+i+'" data-o="'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"><span>'+o+'</span></label>'
+      ).join("")+'</div>'+
+      '<div class="expl"><b>La respuesta correcta es:</b> '+q.ops[q.c]+'<br>'+q.e+'</div>';
+    cont.appendChild(d);
+  });
+  cont.querySelectorAll(".op").forEach(l=>{
+    l.addEventListener("click",()=>{
+      const qi=+l.dataset.q, oi=+l.dataset.o;
+      resp[qi]=oi;
+      document.querySelectorAll('.op[data-q="'+qi+'"]').forEach(x=>x.classList.remove("sel"));
+      l.classList.add("sel");
+      l.querySelector("input").checked=true;
+      $("cuenta").textContent=resp.filter(x=>x!==null&&x!==undefined).length+" de "+TOTAL+" contestadas";
+    });
+  });
+}
+
+function tic(){
+  quedan--;
+  const m=String(Math.floor(quedan/60)).padStart(2,"0"), s=String(quedan%60).padStart(2,"0");
+  $("reloj").textContent=m+":"+s;
+  $("reloj").classList.toggle("poco",quedan<=300);
+  if(quedan<=0){clearInterval(timer); calificar(true);}
+}
+
+function empezar(){
+  preguntas=armar(); resp=new Array(TOTAL).fill(null);
+  quedan=MIN*60; $("reloj").textContent="30:00"; $("reloj").classList.remove("poco");
+  $("cuenta").textContent="0 de "+TOTAL+" contestadas";
+  pintarPreguntas();
+  $("inicio").classList.remove("on"); $("final").classList.remove("on"); $("prueba").classList.add("on");
+  corriendo=true; clearInterval(timer); timer=setInterval(tic,1000);
+  window.scrollTo(0,0);
+}
+
+function calificar(porTiempo){
+  if(!corriendo) return;
+  const faltan=resp.filter(x=>x===null||x===undefined).length;
+  if(!porTiempo && faltan>0 && !confirm("Te faltan "+faltan+" preguntas sin contestar. ¿Califico igual?")) return;
+  corriendo=false; clearInterval(timer);
+
+  let bien=0; const fallosPorSes={};
+  preguntas.forEach((q,i)=>{
+    if(resp[i]===q.c) bien++;
+    else fallosPorSes[q.s]=(fallosPorSes[q.s]||0)+1;
+  });
+  const nota=Math.round((1+(bien/TOTAL)*4)*10)/10;
+  const pasa=nota>=3.0;
+
+  $("notaBig").textContent=nota.toFixed(1).replace(".",",");
+  $("notaBox").classList.toggle("pasa",pasa);
+  $("notaTxt").textContent=bien+" de "+TOTAL+" correctas. "+
+    (porTiempo?"Se acabó el tiempo. ":"")+
+    (bien===TOTAL?"Perfecto. No falló ni una. 🎉":
+     pasa?(nota>=4.5?"Eso está muy bien. Repasa lo poquito que falló y listo.":"Pasaste. Ahora sube la nota repasando lo de abajo."):
+     "No alcanzó. Mira abajo qué sesiones repasar y vuelve a intentarlo.");
+
+  const rep=$("repaso"); rep.innerHTML="";
+  const ord=Object.keys(fallosPorSes).map(Number).sort((a,b)=>fallosPorSes[b]-fallosPorSes[a]);
+  if(!ord.length){
+    rep.innerHTML='<p style="font-size:.97rem">No fallaste ninguna. No hay nada que repasar. 🎉</p>';
+  } else {
+    ord.forEach(sn=>{
+      const n=fallosPorSes[sn];
+      const row=document.createElement("div"); row.className="rp";
+      row.innerHTML='<span class="rb">'+n+(n===1?" fallo":" fallos")+'</span><span>Sesión '+sn+' — '+TITULOS[sn-1]+'</span>';
+      rep.appendChild(row);
+    });
+  }
+
+  const rev=$("revision"); rev.innerHTML="";
+  preguntas.forEach((q,i)=>{
+    const d=document.createElement("div"); d.className="q revisado";
+    const mia=resp[i];
+    d.innerHTML='<span class="qn">Pregunta '+(i+1)+' · sesión '+q.s+(mia===q.c?' · ✅':' · ❌')+'</span>'+
+      '<p class="qt">'+q.p+'</p>'+
+      '<div class="ops">'+q.ops.map((o,j)=>{
+        let cls="op"; if(j===q.c) cls+=" ok"; else if(j===mia) cls+=" bad";
+        const marca=j===mia?" <b>(tu respuesta)</b>":"";
+        return '<div class="'+cls+'"><span>'+o+marca+'</span></div>';
+      }).join("")+'</div>'+
+      '<div class="expl">'+q.e+'</div>';
+    rev.appendChild(d);
+  });
+
+  $("prueba").classList.remove("on"); $("final").classList.add("on");
+  window.scrollTo(0,0);
+}
+
+$("btnStart").addEventListener("click",empezar);
+$("btnCal").addEventListener("click",()=>calificar(false));
+$("btnOtra").addEventListener("click",empezar);
+</script></div>
+</body>
+</html>
